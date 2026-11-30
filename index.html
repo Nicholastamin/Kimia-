@@ -333,6 +333,10 @@
       margin-bottom: 24px;
     }
 
+    .mode-card.mode-wide {
+      grid-column: 1 / -1;
+    }
+
     .mode-card {
       background: rgba(11, 23, 52, 0.72);
       border: 1.5px solid rgba(148, 163, 184, 0.18);
@@ -465,6 +469,12 @@
       background: rgba(168, 85, 247, 0.16);
       color: #d8b4fe;
       border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+
+    .pill-custom-key {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
     .pill-status-answered {
@@ -605,66 +615,75 @@
       color: #fda4af;
     }
 
-    /* User Custom Answer / Note Box */
-    .custom-answer-box {
-      background: rgba(8, 18, 41, 0.65);
-      border: 1px solid rgba(56, 189, 248, 0.22);
+    /* Custom Answer Key Box */
+    .key-setter-box {
+      background: rgba(8, 18, 41, 0.72);
+      border: 1px solid rgba(16, 185, 129, 0.28);
       border-radius: var(--radius-md);
       padding: 15px 16px;
       margin-bottom: 22px;
     }
 
-    .custom-answer-header {
+    .key-setter-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
-    .custom-answer-label {
-      font-size: 0.88rem;
+    .key-setter-title {
+      font-size: 0.9rem;
       font-weight: 700;
-      color: var(--accent);
+      color: #6ee7b7;
     }
 
-    .custom-saved-status {
-      font-size: 0.78rem;
+    .key-setter-status {
+      font-size: 0.8rem;
       color: var(--text-secondary);
     }
 
-    .custom-saved-status.saved {
-      color: #34d399;
-      font-weight: 600;
+    .key-picker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .custom-answer-textarea {
-      width: 100%;
-      min-height: 76px;
-      resize: vertical;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      transition: var(--transition);
-      margin-bottom: 10px;
-    }
-
-    .custom-answer-textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
-    }
-
-    .custom-answer-actions {
+    .key-letters {
       display: flex;
       gap: 8px;
-      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .key-pick-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .key-pick-btn:hover {
+      border-color: #34d399;
+    }
+
+    .key-pick-btn.picked {
+      background: var(--success);
+      color: #031f16;
+      border-color: var(--success);
+    }
+
+    .key-setter-actions {
+      display: flex;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -1101,7 +1120,7 @@
         <span class="dashboard-tag">Latihan Mandiri Kimia SMA Kelas XII</span>
         <h1>Latihan Kimia – Redoks &amp; Elektrokimia</h1>
         <p class="dashboard-desc">
-          Bank soal latihan mandiri mencakup Reaksi Redoks, Bilangan Oksidasi, Sel Volta, Korosi, Elektrolisis, dan Hukum Faraday. Kerjakan setiap soal secara bertahap dan periksa pembahasan ilmiahnya.
+          Bank soal latihan mandiri mencakup Reaksi Redoks, Bilangan Oksidasi, Sel Volta, Korosi, Elektrolisis, dan Hukum Faraday. Kamu dapat menyimpan kunci jawaban sendiri per soal lalu berlatih berdasarkan kunci yang tersimpan.
         </p>
 
         <div class="stats-grid">
@@ -1159,6 +1178,13 @@
             </div>
             <p class="mode-sub">Reaksi elektrode inert, penyepuhan logam, pH larutan, dan Hukum Faraday.</p>
           </div>
+          <div class="mode-card mode-wide" data-mode="custom_key">
+            <div class="mode-card-top">
+              <span class="mode-name">5. Latihan Kunci Jawaban Tersimpan</span>
+              <span class="mode-count" id="countModeCustomKey">0 Soal</span>
+            </div>
+            <p class="mode-sub">Latihan khusus soal-soal yang kunci jawabannya sudah kamu pilih dan simpan sendiri.</p>
+          </div>
         </div>
 
         <div class="dashboard-actions">
@@ -1184,6 +1210,7 @@
             <div class="badges-group">
               <span class="pill-badge pill-topic" id="quizTopicBadge">Reaksi Redoks</span>
               <span class="pill-badge pill-multi hidden" id="quizMultiBadge">Pilih 2 jawaban benar</span>
+              <span class="pill-badge pill-custom-key hidden" id="quizCustomKeyBadge">Kunci Tersimpan</span>
               <span class="pill-badge pill-status-unanswered" id="quizStatusBadge">Belum Dijawab</span>
             </div>
           </div>
@@ -1192,20 +1219,24 @@
 
           <div class="options-list" id="quizOptionsList"></div>
 
-          <!-- Jawaban & Coretan Mandiri Pengguna -->
-          <div class="custom-answer-box">
-            <div class="custom-answer-header">
-              <span class="custom-answer-label">Jawaban / Catatan Hitungan Sendiri</span>
-              <span class="custom-saved-status" id="customSavedStatus">Belum ada catatan tersimpan</span>
+          <!-- Panel Pilih & Simpan Kunci Jawaban Sendiri -->
+          <div class="key-setter-box">
+            <div class="key-setter-header">
+              <span class="key-setter-title">Simpan Kunci Jawaban Pilihan Sendiri (A–E)</span>
+              <span class="key-setter-status" id="keySetterStatus">Menggunakan kunci bawaan</span>
             </div>
-            <textarea
-              id="customAnswerInput"
-              class="custom-answer-textarea"
-              placeholder="Tulis jawabanmu sendiri, langkah perhitungan, atau alasan pilihanmu di sini..."
-            ></textarea>
-            <div class="custom-answer-actions">
-              <button id="btnClearCustomAnswer" class="btn btn-danger-ghost btn-sm" type="button">Hapus Catatan</button>
-              <button id="btnSaveCustomAnswer" class="btn btn-outline-cyan btn-sm" type="button">Simpan Jawaban Sendiri</button>
+            <div class="key-picker-row">
+              <div class="key-letters" id="keyLettersContainer">
+                <button type="button" class="key-pick-btn" data-key="A">A</button>
+                <button type="button" class="key-pick-btn" data-key="B">B</button>
+                <button type="button" class="key-pick-btn" data-key="C">C</button>
+                <button type="button" class="key-pick-btn" data-key="D">D</button>
+                <button type="button" class="key-pick-btn" data-key="E">E</button>
+              </div>
+              <div class="key-setter-actions">
+                <button id="btnClearSavedKey" class="btn btn-danger-ghost btn-sm" type="button">Hapus Kunci Simpanan</button>
+                <button id="btnSaveCustomKey" class="btn btn-success btn-sm" type="button">Simpan Kunci Jawaban</button>
+              </div>
             </div>
           </div>
 
@@ -1322,7 +1353,7 @@
         <div>
           <span class="dashboard-tag" style="margin-bottom:6px;">Mode Review</span>
           <h2 style="font-size:1.45rem; font-weight:800;">Kunci Jawaban &amp; Pembahasan Lengkap</h2>
-          <p style="color:var(--text-secondary); font-size:0.9rem;">Menampilkan seluruh soal beserta jawaban yang kamu pilih, catatan isian sendiri, kunci jawaban benar, dan pembahasan.</p>
+          <p style="color:var(--text-secondary); font-size:0.9rem;">Menampilkan seluruh soal beserta jawaban yang kamu pilih, kunci jawaban aktif, dan pembahasan.</p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <select id="reviewFilterSelect" class="btn btn-secondary" style="padding:10px 14px;">
@@ -1330,6 +1361,7 @@
             <option value="redoks">Materi Redoks (20 Soal)</option>
             <option value="volta">Materi Sel Volta (11 Soal)</option>
             <option value="elektrolisis">Materi Elektrolisis (9 Soal)</option>
+            <option value="custom_key">Kunci Jawaban Tersimpan</option>
           </select>
           <button id="btnCloseReview" class="btn btn-primary" type="button">Kembali</button>
         </div>
@@ -1988,16 +2020,17 @@
       }
     ];
 
-    const STORAGE_KEY = "kimia_xii_redoks_elektrokimia_v3";
+    const STORAGE_KEY = "kimia_xii_redoks_elektrokimia_v4";
 
     let appState = {
       selectedMode: "all",
       activeQuestionIds: QUESTIONS.map(q => q.id),
       currentIndex: 0,
-      userAnswers: {},
-      customAnswers: {}, // { [id]: "jawaban/catatan mandiri pengguna" }
-      checkedMap: {},
-      flaggedMap: {},
+      userAnswers: {},     // { [id]: ["A"] }
+      customKeys: {},      // { [id]: ["A"] } -> kunci jawaban pilihan pengguna
+      draftKeyPick: [],    // pilihan sementara di key-setter sebelum ditekan Simpan
+      checkedMap: {},      // { [id]: true }
+      flaggedMap: {},      // { [id]: true }
       hasActiveSession: false
     };
 
@@ -2010,8 +2043,8 @@
             ...appState,
             ...parsed
           };
-          if (!appState.customAnswers || typeof appState.customAnswers !== "object") {
-            appState.customAnswers = {};
+          if (!appState.customKeys || typeof appState.customKeys !== "object") {
+            appState.customKeys = {};
           }
           if (!Array.isArray(appState.activeQuestionIds) || appState.activeQuestionIds.length === 0) {
             appState.activeQuestionIds = QUESTIONS.map(q => q.id);
@@ -2040,11 +2073,26 @@
       }, 2400);
     }
 
+    // Kunci aktif: jika pengguna menyimpan kunci sendiri untuk soal ini, pakai kunci simpanan; jika tidak, pakai kunci soal
+    function getEffectiveKey(q) {
+      const saved = appState.customKeys && appState.customKeys[q.id];
+      if (Array.isArray(saved) && saved.length > 0) {
+        return saved;
+      }
+      return q.answer;
+    }
+
+    function hasSavedCustomKey(qId) {
+      const saved = appState.customKeys && appState.customKeys[qId];
+      return Array.isArray(saved) && saved.length > 0;
+    }
+
     function isQuestionCorrect(q) {
       const chosen = appState.userAnswers[q.id] || [];
-      if (chosen.length !== q.answer.length) return false;
+      const keyArr = getEffectiveKey(q);
+      if (chosen.length !== keyArr.length) return false;
       const sortedChosen = [...chosen].sort();
-      const sortedKey = [...q.answer].sort();
+      const sortedKey = [...keyArr].sort();
       return sortedChosen.every((val, idx) => val === sortedKey[idx]);
     }
 
@@ -2082,6 +2130,7 @@
       });
       const unansweredCount = total - answeredCount;
       const pct = Math.round((answeredCount / total) * 100);
+      const customKeyCount = QUESTIONS.filter(q => hasSavedCustomKey(q.id)).length;
 
       document.getElementById("statTotal").textContent = total;
       document.getElementById("statAnswered").textContent = answeredCount;
@@ -2093,14 +2142,14 @@
       document.getElementById("countModeRedoks").textContent = `${QUESTIONS.filter(q => q.section === "redoks").length} Soal`;
       document.getElementById("countModeVolta").textContent = `${QUESTIONS.filter(q => q.section === "volta").length} Soal`;
       document.getElementById("countModeElektrolisis").textContent = `${QUESTIONS.filter(q => q.section === "elektrolisis").length} Soal`;
+      document.getElementById("countModeCustomKey").textContent = `${customKeyCount} Soal`;
 
       document.querySelectorAll(".mode-card").forEach(card => {
         card.classList.toggle("selected", card.dataset.mode === appState.selectedMode);
       });
 
       const btnContinue = document.getElementById("btnContinuePractice");
-      const hasCustomNotes = Object.values(appState.customAnswers || {}).some(v => v && v.trim().length > 0);
-      const hasAnyProgress = appState.hasActiveSession || answeredCount > 0 || Object.keys(appState.flaggedMap).length > 0 || hasCustomNotes;
+      const hasAnyProgress = appState.hasActiveSession || answeredCount > 0 || Object.keys(appState.flaggedMap).length > 0 || customKeyCount > 0;
       if (hasAnyProgress) {
         btnContinue.classList.remove("hidden");
       } else {
@@ -2112,6 +2161,7 @@
       if (mode === "redoks") return QUESTIONS.filter(q => q.section === "redoks");
       if (mode === "volta") return QUESTIONS.filter(q => q.section === "volta");
       if (mode === "elektrolisis") return QUESTIONS.filter(q => q.section === "elektrolisis");
+      if (mode === "custom_key") return QUESTIONS.filter(q => hasSavedCustomKey(q.id));
       return QUESTIONS;
     }
 
@@ -2121,22 +2171,29 @@
         redoks: "Materi Redoks",
         volta: "Materi Sel Volta",
         elektrolisis: "Materi Elektrolisis",
+        custom_key: "Latihan Kunci Jawaban Tersimpan",
         wrong: "Latihan Soal Salah"
       };
       return map[mode] || "Semua Soal";
     }
 
     function startPractice(mode, resetScope = "none") {
+      if (mode === "custom_key") {
+        const customList = QUESTIONS.filter(q => hasSavedCustomKey(q.id));
+        if (customList.length === 0) {
+          showToast("Belum ada kunci jawaban yang disimpan. Pilih huruf A–E lalu klik Simpan Kunci Jawaban.");
+          return;
+        }
+      }
+
       if (resetScope === "all") {
         appState.userAnswers = {};
-        appState.customAnswers = {};
         appState.checkedMap = {};
         appState.flaggedMap = {};
       } else if (resetScope === "mode") {
         const list = getQuestionsByMode(mode);
         list.forEach(q => {
           delete appState.userAnswers[q.id];
-          delete appState.customAnswers[q.id];
           delete appState.checkedMap[q.id];
           delete appState.flaggedMap[q.id];
         });
@@ -2165,16 +2222,32 @@
       switchView("quiz");
     }
 
-    function updateCustomAnswerStatusUI(qId) {
-      const savedText = (appState.customAnswers[qId] || "").trim();
-      const statusEl = document.getElementById("customSavedStatus");
-      if (savedText.length > 0) {
-        statusEl.textContent = "✓ Tersimpan otomatis";
-        statusEl.classList.add("saved");
+    function syncKeySetterUI(q) {
+      const hasSaved = hasSavedCustomKey(q.id);
+      const savedArr = hasSaved ? appState.customKeys[q.id] : [];
+      const draftArr = Array.isArray(appState.draftKeyPick) ? appState.draftKeyPick : [];
+
+      const badge = document.getElementById("quizCustomKeyBadge");
+      if (hasSaved) {
+        badge.classList.remove("hidden");
+        badge.textContent = `Kunci Tersimpan: ${savedArr.join(" & ")}`;
       } else {
-        statusEl.textContent = "Belum ada catatan tersimpan";
-        statusEl.classList.remove("saved");
+        badge.classList.add("hidden");
       }
+
+      const statusEl = document.getElementById("keySetterStatus");
+      if (hasSaved) {
+        statusEl.textContent = `Tersimpan di kunci: ${savedArr.join(" & ")}`;
+      } else {
+        statusEl.textContent = q.multi
+          ? "Pilih 2 huruf lalu klik Simpan Kunci Jawaban"
+          : "Pilih 1 huruf lalu klik Simpan Kunci Jawaban";
+      }
+
+      document.querySelectorAll(".key-pick-btn").forEach(btn => {
+        const k = btn.dataset.key;
+        btn.classList.toggle("picked", draftArr.includes(k));
+      });
     }
 
     function renderQuiz() {
@@ -2184,6 +2257,9 @@
 
       const total = appState.activeQuestionIds.length;
       const idx = appState.currentIndex;
+
+      // Set draft pick to saved custom key if exists, else empty
+      appState.draftKeyPick = hasSavedCustomKey(q.id) ? [...appState.customKeys[q.id]] : [];
 
       document.getElementById("quizCounter").textContent = `Soal ${idx + 1} dari ${total}`;
       document.getElementById("quizTopicBadge").textContent = q.topic;
@@ -2195,6 +2271,8 @@
       } else {
         multiBadge.classList.add("hidden");
       }
+
+      syncKeySetterUI(q);
 
       const statusBadge = document.getElementById("quizStatusBadge");
       const isFlagged = !!appState.flaggedMap[q.id];
@@ -2221,14 +2299,10 @@
 
       document.getElementById("quizQuestionText").textContent = q.question;
 
-      // Render Custom Answer / Note
-      const customInput = document.getElementById("customAnswerInput");
-      customInput.value = appState.customAnswers[q.id] || "";
-      updateCustomAnswerStatusUI(q.id);
-
       const optionsList = document.getElementById("quizOptionsList");
       optionsList.innerHTML = "";
       const isChecked = !!appState.checkedMap[q.id];
+      const activeKeyArr = getEffectiveKey(q);
 
       Object.entries(q.options).forEach(([key, text]) => {
         const btn = document.createElement("button");
@@ -2236,7 +2310,7 @@
         btn.className = "option-card";
 
         const isSelected = chosen.includes(key);
-        const isCorrectKey = q.answer.includes(key);
+        const isCorrectKey = activeKeyArr.includes(key);
 
         if (isSelected) btn.classList.add("selected");
 
@@ -2274,7 +2348,8 @@
         document.getElementById("feedbackStatusText").textContent = correct
           ? "✓ Jawaban Kamu Benar!"
           : "✕ Jawaban Kamu Belum Tepat";
-        document.getElementById("feedbackKeyText").textContent = `Kunci Jawaban: ${q.answer.join(" dan ")}`;
+        const keyLabelPrefix = hasSavedCustomKey(q.id) ? "Kunci Tersimpan" : "Kunci Jawaban";
+        document.getElementById("feedbackKeyText").textContent = `${keyLabelPrefix}: ${activeKeyArr.join(" dan ")}`;
         document.getElementById("feedbackExplanationText").textContent = q.explanation;
       } else {
         feedbackBox.classList.add("hidden");
@@ -2316,6 +2391,64 @@
       }
 
       saveState();
+      renderQuiz();
+    }
+
+    function handlePickKeyLetter(letter) {
+      const qId = appState.activeQuestionIds[appState.currentIndex];
+      const q = QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      let draft = Array.isArray(appState.draftKeyPick) ? [...appState.draftKeyPick] : [];
+
+      if (q.multi) {
+        if (draft.includes(letter)) {
+          draft = draft.filter(k => k !== letter);
+        } else {
+          if (draft.length >= 2) {
+            showToast("Soal ini meminta 2 huruf kunci. Lepas 1 huruf dulu.");
+            return;
+          }
+          draft.push(letter);
+        }
+      } else {
+        draft = [letter];
+      }
+
+      appState.draftKeyPick = draft;
+      syncKeySetterUI(q);
+    }
+
+    function saveCustomKeyForCurrentQuestion() {
+      const qId = appState.activeQuestionIds[appState.currentIndex];
+      const q = QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      const draft = Array.isArray(appState.draftKeyPick) ? [...appState.draftKeyPick] : [];
+      if (q.multi && draft.length !== 2) {
+        showToast("Pilih tepat 2 huruf kunci sebelum menyimpan.");
+        return;
+      }
+      if (!q.multi && draft.length !== 1) {
+        showToast("Pilih 1 huruf kunci (A–E) sebelum menyimpan.");
+        return;
+      }
+
+      appState.customKeys[q.id] = draft;
+      saveState();
+      showToast(`Kunci jawaban soal ini disimpan: ${draft.join(" & ")}`);
+      renderQuiz();
+    }
+
+    function clearCustomKeyForCurrentQuestion() {
+      const qId = appState.activeQuestionIds[appState.currentIndex];
+      const q = QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      delete appState.customKeys[q.id];
+      appState.draftKeyPick = [];
+      saveState();
+      showToast("Kunci jawaban simpanan dihapus.");
       renderQuiz();
     }
 
@@ -2499,11 +2632,12 @@
       const container = document.getElementById("reviewContainer");
       container.innerHTML = "";
 
-      const list = filter === "all" ? QUESTIONS : QUESTIONS.filter(q => q.section === filter);
+      const list = filter === "all" ? QUESTIONS : getQuestionsByMode(filter);
 
       list.forEach((q, idx) => {
         const chosen = appState.userAnswers[q.id] || [];
-        const customText = (appState.customAnswers[q.id] || "").trim();
+        const activeKeyArr = getEffectiveKey(q);
+        const isCustom = hasSavedCustomKey(q.id);
         const hasChosen = chosen.length > 0;
         const correct = isQuestionCorrect(q);
 
@@ -2516,13 +2650,13 @@
 
         const optionsHtml = Object.entries(q.options)
           .map(([k, text]) => {
-            const isKey = q.answer.includes(k);
+            const isKey = activeKeyArr.includes(k);
             const isUser = chosen.includes(k);
             let cls = "rev-opt";
             let label = "";
             if (isKey) {
               cls += " is-key";
-              label = " ✓ (Kunci)";
+              label = isCustom ? " ✓ (Kunci Tersimpan)" : " ✓ (Kunci)";
             } else if (isUser) {
               cls += " is-user-wrong";
               label = " ✕ (Pilihanmu)";
@@ -2530,12 +2664,6 @@
             return `<div class="${cls}"><strong>${k}.</strong> ${text}${label}</div>`;
           })
           .join("");
-
-        const customNoteHtml = customText
-          ? `<div style="background:rgba(15,23,42,0.75); border:1px solid rgba(56,189,248,0.25); border-radius:8px; padding:10px 12px; margin-bottom:12px; font-size:0.9rem; white-space:pre-line;">
-               <strong style="color:var(--accent);">Jawaban / Catatan Sendiri:</strong>\n${customText}
-             </div>`
-          : `<div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">Jawaban / Catatan Sendiri: <em>Tidak ada catatan tersimpan</em></div>`;
 
         const card = document.createElement("article");
         card.className = "glass-card review-item";
@@ -2545,16 +2673,16 @@
               <span class="question-counter">Urutan #${idx + 1}</span>
               <span class="pill-badge pill-topic">${q.topic}</span>
               ${q.multi ? `<span class="pill-badge pill-multi">Pilih 2 jawaban benar</span>` : ""}
+              ${isCustom ? `<span class="pill-badge pill-custom-key">Kunci Tersimpan</span>` : ""}
             </div>
             ${statusTag}
           </div>
           <div class="question-text" style="margin-bottom:12px;">${q.question}</div>
           <div class="review-options">${optionsHtml}</div>
           <div style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:10px;">
-            <strong>Opsi Dipilih:</strong> ${hasChosen ? chosen.join(", ") : "Tidak ada"} &nbsp;|&nbsp;
-            <strong style="color:#6ee7b7;">Kunci Jawaban:</strong> ${q.answer.join(", ")}
+            <strong>Jawaban Dipilih:</strong> ${hasChosen ? chosen.join(", ") : "Tidak ada"} &nbsp;|&nbsp;
+            <strong style="color:#6ee7b7;">${isCustom ? "Kunci Tersimpan" : "Kunci Jawaban"}:</strong> ${activeKeyArr.join(", ")}
           </div>
-          ${customNoteHtml}
           <div class="feedback-box is-correct" style="margin-bottom:0; background:rgba(14,165,233,0.09); border-color:rgba(56,189,248,0.28);">
             <div style="font-weight:700; color:var(--accent); margin-bottom:6px; font-size:0.9rem;">Pembahasan:</div>
             <div class="feedback-explanation">${q.explanation}</div>
@@ -2564,44 +2692,12 @@
       });
     }
 
-    // Custom Answer Listeners
-    document.getElementById("customAnswerInput").addEventListener("input", (e) => {
-      const qId = appState.activeQuestionIds[appState.currentIndex];
-      if (!qId) return;
-      const val = e.target.value;
-      if (val.trim().length > 0) {
-        appState.customAnswers[qId] = val;
-      } else {
-        delete appState.customAnswers[qId];
-      }
-      saveState();
-      updateCustomAnswerStatusUI(qId);
+    document.querySelectorAll(".key-pick-btn").forEach(btn => {
+      btn.addEventListener("click", () => handlePickKeyLetter(btn.dataset.key));
     });
 
-    document.getElementById("btnSaveCustomAnswer").addEventListener("click", () => {
-      const qId = appState.activeQuestionIds[appState.currentIndex];
-      if (!qId) return;
-      const val = document.getElementById("customAnswerInput").value;
-      if (val.trim().length > 0) {
-        appState.customAnswers[qId] = val;
-        showToast("Jawaban / catatan sendiri disimpan.");
-      } else {
-        delete appState.customAnswers[qId];
-        showToast("Catatan kosong dihapus.");
-      }
-      saveState();
-      updateCustomAnswerStatusUI(qId);
-    });
-
-    document.getElementById("btnClearCustomAnswer").addEventListener("click", () => {
-      const qId = appState.activeQuestionIds[appState.currentIndex];
-      if (!qId) return;
-      delete appState.customAnswers[qId];
-      document.getElementById("customAnswerInput").value = "";
-      saveState();
-      updateCustomAnswerStatusUI(qId);
-      showToast("Catatan pada soal ini dihapus.");
-    });
+    document.getElementById("btnSaveCustomKey").addEventListener("click", saveCustomKeyForCurrentQuestion);
+    document.getElementById("btnClearSavedKey").addEventListener("click", clearCustomKeyForCurrentQuestion);
 
     document.querySelectorAll(".mode-card").forEach(card => {
       card.addEventListener("click", () => {
@@ -2621,7 +2717,7 @@
     });
 
     document.getElementById("btnResetProgress").addEventListener("click", () => {
-      const confirmed = confirm("Apakah Anda yakin ingin menghapus semua progres latihan, catatan, dan jawaban yang tersimpan?");
+      const confirmed = confirm("Apakah Anda yakin ingin menghapus semua progres latihan, kunci jawaban tersimpan, dan jawaban yang tersimpan?");
       if (!confirmed) return;
       localStorage.removeItem(STORAGE_KEY);
       appState = {
@@ -2629,7 +2725,8 @@
         activeQuestionIds: QUESTIONS.map(q => q.id),
         currentIndex: 0,
         userAnswers: {},
-        customAnswers: {},
+        customKeys: {},
+        draftKeyPick: [],
         checkedMap: {},
         flaggedMap: {},
         hasActiveSession: false
@@ -2680,7 +2777,7 @@
 
     document.getElementById("btnResultReview").addEventListener("click", () => {
       const filterSelect = document.getElementById("reviewFilterSelect");
-      const validFilter = ["all", "redoks", "volta", "elektrolisis"].includes(appState.selectedMode)
+      const validFilter = ["all", "redoks", "volta", "elektrolisis", "custom_key"].includes(appState.selectedMode)
         ? appState.selectedMode
         : "all";
       filterSelect.value = validFilter;
@@ -2698,8 +2795,6 @@
 
     document.addEventListener("keydown", (e) => {
       if (document.getElementById("viewQuiz").classList.contains("hidden")) return;
-      const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
-      if (activeTag === "textarea" || activeTag === "input") return;
       if (e.key === "ArrowLeft" && appState.currentIndex > 0) {
         appState.currentIndex--;
         saveState();
