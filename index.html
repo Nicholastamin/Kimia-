@@ -186,6 +186,12 @@
       background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
     }
 
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      border-radius: var(--radius-sm);
+    }
+
     .topbar {
       display: flex;
       align-items: center;
@@ -490,7 +496,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .option-card {
@@ -597,6 +603,69 @@
     .option-tag.salah {
       background: rgba(244, 63, 94, 0.22);
       color: #fda4af;
+    }
+
+    /* User Custom Answer / Note Box */
+    .custom-answer-box {
+      background: rgba(8, 18, 41, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-bottom: 22px;
+    }
+
+    .custom-answer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .custom-answer-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .custom-saved-status {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .custom-saved-status.saved {
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    .custom-answer-textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      transition: var(--transition);
+      margin-bottom: 10px;
+    }
+
+    .custom-answer-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+
+    .custom-answer-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
     }
 
     .feedback-box {
@@ -1123,6 +1192,23 @@
 
           <div class="options-list" id="quizOptionsList"></div>
 
+          <!-- Jawaban & Coretan Mandiri Pengguna -->
+          <div class="custom-answer-box">
+            <div class="custom-answer-header">
+              <span class="custom-answer-label">Jawaban / Catatan Hitungan Sendiri</span>
+              <span class="custom-saved-status" id="customSavedStatus">Belum ada catatan tersimpan</span>
+            </div>
+            <textarea
+              id="customAnswerInput"
+              class="custom-answer-textarea"
+              placeholder="Tulis jawabanmu sendiri, langkah perhitungan, atau alasan pilihanmu di sini..."
+            ></textarea>
+            <div class="custom-answer-actions">
+              <button id="btnClearCustomAnswer" class="btn btn-danger-ghost btn-sm" type="button">Hapus Catatan</button>
+              <button id="btnSaveCustomAnswer" class="btn btn-outline-cyan btn-sm" type="button">Simpan Jawaban Sendiri</button>
+            </div>
+          </div>
+
           <div id="quizFeedbackBox" class="feedback-box hidden">
             <div class="feedback-header">
               <span class="feedback-status" id="feedbackStatusText"></span>
@@ -1236,7 +1322,7 @@
         <div>
           <span class="dashboard-tag" style="margin-bottom:6px;">Mode Review</span>
           <h2 style="font-size:1.45rem; font-weight:800;">Kunci Jawaban &amp; Pembahasan Lengkap</h2>
-          <p style="color:var(--text-secondary); font-size:0.9rem;">Menampilkan seluruh soal beserta jawaban yang kamu pilih, kunci jawaban benar, dan pembahasan.</p>
+          <p style="color:var(--text-secondary); font-size:0.9rem;">Menampilkan seluruh soal beserta jawaban yang kamu pilih, catatan isian sendiri, kunci jawaban benar, dan pembahasan.</p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <select id="reviewFilterSelect" class="btn btn-secondary" style="padding:10px 14px;">
@@ -1902,13 +1988,14 @@
       }
     ];
 
-    const STORAGE_KEY = "kimia_xii_redoks_elektrokimia_v2";
+    const STORAGE_KEY = "kimia_xii_redoks_elektrokimia_v3";
 
     let appState = {
       selectedMode: "all",
       activeQuestionIds: QUESTIONS.map(q => q.id),
       currentIndex: 0,
       userAnswers: {},
+      customAnswers: {}, // { [id]: "jawaban/catatan mandiri pengguna" }
       checkedMap: {},
       flaggedMap: {},
       hasActiveSession: false
@@ -1923,6 +2010,9 @@
             ...appState,
             ...parsed
           };
+          if (!appState.customAnswers || typeof appState.customAnswers !== "object") {
+            appState.customAnswers = {};
+          }
           if (!Array.isArray(appState.activeQuestionIds) || appState.activeQuestionIds.length === 0) {
             appState.activeQuestionIds = QUESTIONS.map(q => q.id);
           }
@@ -2009,7 +2099,8 @@
       });
 
       const btnContinue = document.getElementById("btnContinuePractice");
-      const hasAnyProgress = appState.hasActiveSession || answeredCount > 0 || Object.keys(appState.flaggedMap).length > 0;
+      const hasCustomNotes = Object.values(appState.customAnswers || {}).some(v => v && v.trim().length > 0);
+      const hasAnyProgress = appState.hasActiveSession || answeredCount > 0 || Object.keys(appState.flaggedMap).length > 0 || hasCustomNotes;
       if (hasAnyProgress) {
         btnContinue.classList.remove("hidden");
       } else {
@@ -2038,12 +2129,14 @@
     function startPractice(mode, resetScope = "none") {
       if (resetScope === "all") {
         appState.userAnswers = {};
+        appState.customAnswers = {};
         appState.checkedMap = {};
         appState.flaggedMap = {};
       } else if (resetScope === "mode") {
         const list = getQuestionsByMode(mode);
         list.forEach(q => {
           delete appState.userAnswers[q.id];
+          delete appState.customAnswers[q.id];
           delete appState.checkedMap[q.id];
           delete appState.flaggedMap[q.id];
         });
@@ -2070,6 +2163,18 @@
       saveState();
       renderQuiz();
       switchView("quiz");
+    }
+
+    function updateCustomAnswerStatusUI(qId) {
+      const savedText = (appState.customAnswers[qId] || "").trim();
+      const statusEl = document.getElementById("customSavedStatus");
+      if (savedText.length > 0) {
+        statusEl.textContent = "✓ Tersimpan otomatis";
+        statusEl.classList.add("saved");
+      } else {
+        statusEl.textContent = "Belum ada catatan tersimpan";
+        statusEl.classList.remove("saved");
+      }
     }
 
     function renderQuiz() {
@@ -2115,6 +2220,11 @@
       btnFlag.textContent = isFlagged ? "★ Ditandai" : "☆ Tandai";
 
       document.getElementById("quizQuestionText").textContent = q.question;
+
+      // Render Custom Answer / Note
+      const customInput = document.getElementById("customAnswerInput");
+      customInput.value = appState.customAnswers[q.id] || "";
+      updateCustomAnswerStatusUI(q.id);
 
       const optionsList = document.getElementById("quizOptionsList");
       optionsList.innerHTML = "";
@@ -2393,6 +2503,7 @@
 
       list.forEach((q, idx) => {
         const chosen = appState.userAnswers[q.id] || [];
+        const customText = (appState.customAnswers[q.id] || "").trim();
         const hasChosen = chosen.length > 0;
         const correct = isQuestionCorrect(q);
 
@@ -2420,6 +2531,12 @@
           })
           .join("");
 
+        const customNoteHtml = customText
+          ? `<div style="background:rgba(15,23,42,0.75); border:1px solid rgba(56,189,248,0.25); border-radius:8px; padding:10px 12px; margin-bottom:12px; font-size:0.9rem; white-space:pre-line;">
+               <strong style="color:var(--accent);">Jawaban / Catatan Sendiri:</strong>\n${customText}
+             </div>`
+          : `<div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">Jawaban / Catatan Sendiri: <em>Tidak ada catatan tersimpan</em></div>`;
+
         const card = document.createElement("article");
         card.className = "glass-card review-item";
         card.innerHTML = `
@@ -2434,9 +2551,10 @@
           <div class="question-text" style="margin-bottom:12px;">${q.question}</div>
           <div class="review-options">${optionsHtml}</div>
           <div style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:10px;">
-            <strong>Jawaban Dipilih:</strong> ${hasChosen ? chosen.join(", ") : "Tidak ada"} &nbsp;|&nbsp;
+            <strong>Opsi Dipilih:</strong> ${hasChosen ? chosen.join(", ") : "Tidak ada"} &nbsp;|&nbsp;
             <strong style="color:#6ee7b7;">Kunci Jawaban:</strong> ${q.answer.join(", ")}
           </div>
+          ${customNoteHtml}
           <div class="feedback-box is-correct" style="margin-bottom:0; background:rgba(14,165,233,0.09); border-color:rgba(56,189,248,0.28);">
             <div style="font-weight:700; color:var(--accent); margin-bottom:6px; font-size:0.9rem;">Pembahasan:</div>
             <div class="feedback-explanation">${q.explanation}</div>
@@ -2445,6 +2563,45 @@
         container.appendChild(card);
       });
     }
+
+    // Custom Answer Listeners
+    document.getElementById("customAnswerInput").addEventListener("input", (e) => {
+      const qId = appState.activeQuestionIds[appState.currentIndex];
+      if (!qId) return;
+      const val = e.target.value;
+      if (val.trim().length > 0) {
+        appState.customAnswers[qId] = val;
+      } else {
+        delete appState.customAnswers[qId];
+      }
+      saveState();
+      updateCustomAnswerStatusUI(qId);
+    });
+
+    document.getElementById("btnSaveCustomAnswer").addEventListener("click", () => {
+      const qId = appState.activeQuestionIds[appState.currentIndex];
+      if (!qId) return;
+      const val = document.getElementById("customAnswerInput").value;
+      if (val.trim().length > 0) {
+        appState.customAnswers[qId] = val;
+        showToast("Jawaban / catatan sendiri disimpan.");
+      } else {
+        delete appState.customAnswers[qId];
+        showToast("Catatan kosong dihapus.");
+      }
+      saveState();
+      updateCustomAnswerStatusUI(qId);
+    });
+
+    document.getElementById("btnClearCustomAnswer").addEventListener("click", () => {
+      const qId = appState.activeQuestionIds[appState.currentIndex];
+      if (!qId) return;
+      delete appState.customAnswers[qId];
+      document.getElementById("customAnswerInput").value = "";
+      saveState();
+      updateCustomAnswerStatusUI(qId);
+      showToast("Catatan pada soal ini dihapus.");
+    });
 
     document.querySelectorAll(".mode-card").forEach(card => {
       card.addEventListener("click", () => {
@@ -2464,7 +2621,7 @@
     });
 
     document.getElementById("btnResetProgress").addEventListener("click", () => {
-      const confirmed = confirm("Apakah Anda yakin ingin menghapus semua progres latihan dan jawaban yang tersimpan?");
+      const confirmed = confirm("Apakah Anda yakin ingin menghapus semua progres latihan, catatan, dan jawaban yang tersimpan?");
       if (!confirmed) return;
       localStorage.removeItem(STORAGE_KEY);
       appState = {
@@ -2472,6 +2629,7 @@
         activeQuestionIds: QUESTIONS.map(q => q.id),
         currentIndex: 0,
         userAnswers: {},
+        customAnswers: {},
         checkedMap: {},
         flaggedMap: {},
         hasActiveSession: false
@@ -2540,6 +2698,8 @@
 
     document.addEventListener("keydown", (e) => {
       if (document.getElementById("viewQuiz").classList.contains("hidden")) return;
+      const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+      if (activeTag === "textarea" || activeTag === "input") return;
       if (e.key === "ArrowLeft" && appState.currentIndex > 0) {
         appState.currentIndex--;
         saveState();
