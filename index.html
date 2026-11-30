@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Kimia – Redoks &amp; Elektrokimia</title>
+  <style>
+    :root {
+      --bg-base: #060d1f;
+      --bg-gradient-1: #0b1736;
+      --bg-gradient-2: #081229;
+      --card-bg: rgba(15, 28, 60, 0.72);
+      --card-bg-solid: #0f1c3c;
+      --card-border: rgba(56, 189, 248, 0.18);
+      --card-border-hover: rgba(56, 189, 248, 0.45);
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --accent-glow: rgba(56, 189, 248, 0.22);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(16, 185, 129, 0.45);
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.14);
+      --danger-border: rgba(244, 63, 94, 0.45);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.15);
+      --warning-border: rgba(245, 158, 11, 0.45);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 18px 42px rgba(2, 6, 23, 0.55);
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at 15% 10%, var(--bg-gradient-1) 0%, var(--bg-base) 55%, #040814 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Ambient Glow */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -140px;
+      right: -120px;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.75);
+      color: var(--text-primary);
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(51, 65, 85, 0.85);
+      border-color: var(--accent);
+    }
+
+    .btn-outline-cyan {
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-outline-cyan:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent);
+    }
+
+    .btn-warning {
+      background: var(--warning-bg);
+      color: #fbbf24;
+      border-color: var(--warning-border);
+    }
+
+    .btn-warning:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.24);
+    }
+
+    .btn-warning.active {
+      background: #f59e0b;
+      color: #090d16;
+      border-color: #f59e0b;
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.3);
+      font-size: 0.86rem;
+      padding: 8px 14px;
+    }
+
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      letter-spacing: 0.2px;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    /* Dashboard View */
+    .dashboard-hero {
+      padding: 32px;
+      margin-bottom: 22px;
+    }
+
+    .dashboard-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .dashboard-hero h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .dashboard-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 720px;
+      margin-bottom: 26px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: rgba(8, 18, 41, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-value.cyan {
+      color: var(--accent);
+    }
+
+    .stat-value.amber {
+      color: #fbbf24;
+    }
+
+    /* Progress Bar */
+    .progress-wrapper {
+      margin-bottom: 8px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Mode Selector */
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .mode-card {
+      background: rgba(11, 23, 52, 0.72);
+      border: 1.5px solid rgba(148, 163, 184, 0.18);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    .mode-card:hover {
+      border-color: var(--card-border-hover);
+      background: rgba(17, 34, 74, 0.85);
+    }
+
+    .mode-card.selected {
+      border-color: var(--accent);
+      background: rgba(14, 165, 233, 0.14);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .mode-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text-primary);
+    }
+
+    .mode-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .mode-sub {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .dashboard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .dashboard-main-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .quiz-main-card {
+      padding: 28px;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .quiz-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .question-counter {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .badges-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
+    .pill-topic {
+      background: rgba(56, 189, 248, 0.13);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .pill-multi {
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+
+    .pill-status-answered {
+      background: rgba(14, 165, 233, 0.16);
+      color: #38bdf8;
+    }
+
+    .pill-status-unanswered {
+      background: rgba(100, 116, 139, 0.2);
+      color: #cbd5e1;
+    }
+
+    .pill-status-flagged {
+      background: var(--warning-bg);
+      color: #fbbf24;
+      border: 1px solid var(--warning-border);
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.72;
+      margin-bottom: 22px;
+      white-space: pre-line;
+    }
+
+    /* Option Cards */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(8, 18, 41, 0.72);
+      border: 1.5px solid rgba(148, 163, 184, 0.2);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      width: 100%;
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
+    .option-card:hover:not(.locked) {
+      border-color: var(--accent);
+      background: rgba(16, 35, 74, 0.85);
+      transform: translateX(2px);
+    }
+
+    .option-card:active:not(.locked) {
+      transform: scale(0.995);
+    }
+
+    .option-card.selected {
+      border-color: var(--accent);
+      background: rgba(14, 165, 233, 0.17);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .option-card.correct-reveal {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-card.wrong-reveal {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-card.locked {
+      cursor: default;
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .option-card.selected .option-key {
+      background: var(--accent);
+      color: #041024;
+      border-color: var(--accent);
+    }
+
+    .option-card.correct-reveal .option-key {
+      background: var(--success);
+      color: #031f16;
+      border-color: var(--success);
+    }
+
+    .option-card.wrong-reveal .option-key {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .option-content {
+      flex: 1;
+      padding-top: 3px;
+    }
+
+    .option-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: auto;
+      align-self: center;
+      white-space: nowrap;
+    }
+
+    .option-tag.benar {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+    }
+
+    .option-tag.salah {
+      background: rgba(244, 63, 94, 0.22);
+      color: #fda4af;
+    }
+
+    /* Explanation Box */
+    .feedback-box {
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      border: 1px solid transparent;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .feedback-status {
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .feedback-box.is-correct .feedback-status {
+      color: #34d399;
+    }
+
+    .feedback-box.is-wrong .feedback-status {
+      color: #fb7185;
+    }
+
+    .feedback-answer-key {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: rgba(15, 23, 42, 0.65);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .feedback-explanation {
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      line-height: 1.68;
+      white-space: pre-line;
+    }
+
+    /* Controls Bar */
+    .quiz-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .controls-left,
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Sidebar Navigator */
+    .nav-panel {
+      padding: 20px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .nav-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .nav-panel-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .nav-num-btn {
+      aspect-ratio: 1 / 1;
+      border-radius: 9px;
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      background: rgba(8, 18, 41, 0.78);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-num-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .nav-num-btn.current {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px var(--accent);
+      color: #ffffff;
+    }
+
+    .nav-num-btn.answered {
+      background: rgba(14, 165, 233, 0.22);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #bae6fd;
+    }
+
+    .nav-num-btn.checked-correct {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: var(--success);
+      color: #6ee7b7;
+    }
+
+    .nav-num-btn.checked-wrong {
+      background: rgba(244, 63, 94, 0.24);
+      border-color: var(--danger);
+      color: #fda4af;
+    }
+
+    .nav-num-btn.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .nav-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      margin-bottom: 16px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .mobile-nav-toggle {
+      display: none;
+      width: 100%;
+      margin-bottom: 14px;
+    }
+
+    /* Results Page */
+    .results-card {
+      padding: 32px;
+      margin-bottom: 22px;
+    }
+
+    .score-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .score-circle {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.22) 0%, rgba(8, 18, 41, 0.9) 75%);
+      border: 3px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.25);
+    }
+
+    .score-number {
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .result-lists-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 22px;
+      margin-bottom: 24px;
+    }
+
+    .result-list-box {
+      background: rgba(8, 18, 41, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .result-list-box h4 {
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .num-chip {
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .num-chip.wrong {
+      background: var(--danger-bg);
+      color: #fda4af;
+      border-color: var(--danger-border);
+    }
+
+    .num-chip.unanswered {
+      background: rgba(100, 116, 139, 0.22);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.3);
+    }
+
+    /* Review Mode */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .review-item {
+      padding: 22px;
+    }
+
+    .review-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .review-options {
+      margin: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.92rem;
+    }
+
+    .rev-opt {
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(8, 18, 41, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .rev-opt.is-key {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.12);
+      color: #a7f3d0;
+    }
+
+    .rev-opt.is-user-wrong {
+      border-color: var(--danger);
+      background: rgba(244, 63, 94, 0.12);
+      color: #fecdd3;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 880px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-nav-toggle {
+        display: flex;
+      }
+
+      .nav-panel {
+        position: static;
+      }
+
+      .nav-panel.collapsed-mobile .nav-body {
+        display: none;
+      }
+
+      .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .result-lists-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .dashboard-hero,
+      .quiz-main-card,
+      .results-card {
+        padding: 20px 16px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .controls-left,
+      .controls-right {
+        justify-content: space-between;
+      }
+
+      .controls-left .btn,
+      .controls-right .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-badge">
+        <span class="brand-dot"></span>
+        <span>Kimia XII • Redoks &amp; Elektrokimia</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="btnTopHome" class="btn btn-secondary hidden" type="button">Beranda</button>
+        <button id="btnTopReview" class="btn btn-outline-cyan" type="button">Mode Review</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <main id="viewDashboard">
+      <section class="glass-card dashboard-hero">
+        <span class="dashboard-tag">Latihan Mandiri Kimia SMA Kelas XII</span>
+        <h1>Latihan Kimia – Redoks &amp; Elektrokimia</h1>
+        <p class="dashboard-desc">
+          Bank soal latihan mandiri mencakup Reaksi Redoks, Bilangan Oksidasi, Sel Volta, Korosi, Elektrolisis, dan Hukum Faraday. Kerjakan setiap soal secara bertahap dan periksa pembahasan ilmiahnya.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Jumlah Seluruh Soal</div>
+            <div class="stat-value" id="statTotal">40</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Sudah Dijawab</div>
+            <div class="stat-value cyan" id="statAnswered">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Belum Dijawab</div>
+            <div class="stat-value amber" id="statUnanswered">40</div>
+          </div>
+        </div>
+
+        <div class="progress-wrapper" style="margin-bottom: 28px;">
+          <div class="progress-header">
+            <span>Progress Pengerjaan Keseluruhan</span>
+            <span id="statProgressText">0% (0/40)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="statProgressBar"></div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Pilih Mode Latihan</h2>
+        <div class="modes-grid" id="modeSelectorGrid">
+          <div class="mode-card selected" data-mode="all">
+            <div class="mode-card-top">
+              <span class="mode-name">1. Semua Soal</span>
+              <span class="mode-count" id="countModeAll">40 Soal</span>
+            </div>
+            <p class="mode-sub">Seluruh materi Redoks, Sel Volta, Korosi, Elektrolisis, dan Hukum Faraday.</p>
+          </div>
+          <div class="mode-card" data-mode="redoks">
+            <div class="mode-card-top">
+              <span class="mode-name">2. Materi Redoks</span>
+              <span class="mode-count" id="countModeRedoks">20 Soal</span>
+            </div>
+            <p class="mode-sub">Konsep redoks, bilangan oksidasi, penyetaraan reaksi, dan stoikiometri redoks.</p>
+          </div>
+          <div class="mode-card" data-mode="volta">
+            <div class="mode-card-top">
+              <span class="mode-name">3. Materi Sel Volta</span>
+              <span class="mode-count" id="countModeVolta">11 Soal</span>
+            </div>
+            <p class="mode-sub">Notasi sel, potensial sel standar (E°), kespontanan reaksi, aki, dan korosi besi.</p>
+          </div>
+          <div class="mode-card" data-mode="elektrolisis">
+            <div class="mode-card-top">
+              <span class="mode-name">4. Materi Elektrolisis</span>
+              <span class="mode-count" id="countModeElektrolisis">9 Soal</span>
+            </div>
+            <p class="mode-sub">Reaksi elektrode inert, penyepuhan logam, pH larutan, dan Hukum Faraday.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-actions">
+          <div class="dashboard-main-btns">
+            <button id="btnStartPractice" class="btn btn-primary" type="button">Mulai Latihan</button>
+            <button id="btnContinuePractice" class="btn btn-outline-cyan hidden" type="button">Lanjutkan Latihan</button>
+          </div>
+          <button id="btnResetProgress" class="btn btn-danger-ghost" type="button">Reset Progres</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: QUIZ INTERFACE -->
+    <section id="viewQuiz" class="hidden">
+      <button id="btnToggleNavMobile" class="btn btn-secondary mobile-nav-toggle" type="button">
+        Panel Nomor Soal (Buka / Tutup)
+      </button>
+
+      <div class="quiz-layout">
+        <!-- Main Question Card -->
+        <div class="glass-card quiz-main-card" id="questionCardContainer">
+          <div class="quiz-meta-bar">
+            <span class="question-counter" id="quizCounter">Soal 1 dari 40</span>
+            <div class="badges-group">
+              <span class="pill-badge pill-topic" id="quizTopicBadge">Reaksi Redoks</span>
+              <span class="pill-badge pill-multi hidden" id="quizMultiBadge">Pilih 2 jawaban benar</span>
+              <span class="pill-badge pill-status-unanswered" id="quizStatusBadge">Belum Dijawab</span>
+            </div>
+          </div>
+
+          <div class="question-text" id="quizQuestionText"></div>
+
+          <div class="options-list" id="quizOptionsList"></div>
+
+          <!-- Feedback & Explanation (hidden until checked) -->
+          <div id="quizFeedbackBox" class="feedback-box hidden">
+            <div class="feedback-header">
+              <span class="feedback-status" id="feedbackStatusText"></span>
+              <span class="feedback-answer-key" id="feedbackKeyText"></span>
+            </div>
+            <div class="feedback-explanation" id="feedbackExplanationText"></div>
+          </div>
+
+          <!-- Controls -->
+          <div class="quiz-controls">
+            <div class="controls-left">
+              <button id="btnPrev" class="btn btn-secondary" type="button">← Sebelumnya</button>
+              <button id="btnFlag" class="btn btn-warning" type="button">Tandai</button>
+            </div>
+            <div class="controls-right">
+              <button id="btnCheckAnswer" class="btn btn-outline-cyan" type="button">Periksa Jawaban</button>
+              <button id="btnNext" class="btn btn-primary" type="button">Berikutnya →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Number Navigator Panel -->
+        <aside class="glass-card nav-panel" id="navPanel">
+          <div class="nav-panel-header">
+            <span class="nav-panel-title">Navigasi Nomor Soal</span>
+            <span style="font-size:0.8rem; color:var(--text-secondary);" id="navModeLabel">Semua Soal</span>
+          </div>
+
+          <div class="nav-body">
+            <div class="nav-grid" id="navNumbersGrid"></div>
+
+            <div class="nav-legend">
+              <div class="legend-item"><span class="legend-dot" style="background:rgba(14,165,233,0.45); border:1px solid #38bdf8;"></span>Dijawab</div>
+              <div class="legend-item"><span class="legend-dot" style="background:rgba(8,18,41,0.9); border:1px solid rgba(148,163,184,0.3);"></span>Belum</div>
+              <div class="legend-item"><span class="legend-dot" style="background:rgba(16,185,129,0.45); border:1px solid #10b981;"></span>Benar</div>
+              <div class="legend-item"><span class="legend-dot" style="background:rgba(244,63,94,0.45); border:1px solid #f43f5e;"></span>Salah</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#f59e0b; border-radius:50%;"></span>Ditandai</div>
+            </div>
+
+            <button id="btnFinishQuiz" class="btn btn-success" style="width:100%;" type="button">Selesaikan Latihan</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS -->
+    <section id="viewResults" class="hidden">
+      <div class="glass-card results-card">
+        <div class="score-hero">
+          <div>
+            <span class="dashboard-tag">Hasil Akhir Latihan</span>
+            <h2 style="font-size:1.75rem; font-weight:800; margin-bottom:6px;">Evaluasi Pengerjaan</h2>
+            <p style="color:var(--text-secondary); font-size:0.95rem;" id="resultModeSubtitle">Mode: Semua Soal</p>
+          </div>
+          <div class="score-circle">
+            <span class="score-number" id="resScoreValue">0</span>
+            <span class="score-sub" id="resPercentText">0% Benar</span>
+          </div>
+        </div>
+
+        <div class="progress-wrapper" style="margin-bottom:24px;">
+          <div class="progress-header">
+            <span>Persentase Keberhasilan</span>
+            <span id="resProgressLabel">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="resProgressBar"></div>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <div class="stat-box">
+            <div class="stat-label">Jumlah Soal</div>
+            <div class="stat-value" id="resTotal">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Jawaban Benar</div>
+            <div class="stat-value" style="color:var(--success);" id="resCorrect">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Jawaban Salah</div>
+            <div class="stat-value" style="color:var(--danger);" id="resWrong">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Belum Dikerjakan</div>
+            <div class="stat-value amber" id="resUnanswered">0</div>
+          </div>
+        </div>
+
+        <div class="result-lists-grid">
+          <div class="result-list-box">
+            <h4>Daftar Nomor Soal Salah</h4>
+            <div class="chip-wrap" id="resWrongList"></div>
+          </div>
+          <div class="result-list-box">
+            <h4>Daftar Nomor Soal Belum Dijawab</h4>
+            <div class="chip-wrap" id="resUnansweredList"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <button id="btnRetryAll" class="btn btn-primary" type="button">Ulangi Semua Soal</button>
+          <button id="btnRetryWrong" class="btn btn-outline-cyan" type="button">Latihan Soal Salah</button>
+          <button id="btnResultReview" class="btn btn-secondary" type="button">Lihat Pembahasan Lengkap (Review)</button>
+          <button id="btnResultHome" class="btn btn-secondary" type="button">Kembali ke Beranda</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: REVIEW ALL -->
+    <section id="viewReview" class="hidden">
+      <div class="glass-card" style="padding:24px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <span class="dashboard-tag" style="margin-bottom:6px;">Mode Review</span>
+          <h2 style="font-size:1.45rem; font-weight:800;">Kunci Jawaban &amp; Pembahasan Lengkap</h2>
+          <p style="color:var(--text-secondary); font-size:0.9rem;">Menampilkan seluruh soal beserta jawaban yang kamu pilih, kunci jawaban benar, dan pembahasan.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <select id="reviewFilterSelect" class="btn btn-secondary" style="padding:10px 14px;">
+            <option value="all">Semua Materi (40 Soal)</option>
+            <option value="redoks">Materi Redoks (20 Soal)</option>
+            <option value="volta">Materi Sel Volta (11 Soal)</option>
+            <option value="elektrolisis">Materi Elektrolisis (9 Soal)</option>
+          </select>
+          <button id="btnCloseReview" class="btn btn-primary" type="button">Kembali</button>
+        </div>
+      </div>
+
+      <div class="review-list" id="reviewContainer"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const QUESTIONS = [
+      // ==================== BAGIAN 1: REAKSI REDOKS (1 - 20) ====================
+      {
+        id: 1,
+        section: "redoks",
+        topic: "Reaksi Redoks",
+        multi: false,
+        question: "1. Pernyataan yang benar tentang oksidasi dan reduksi berdasarkan serah terima elektron adalah ….",
+        options: {
+          A: "Oksidasi adalah pengikatan elektron dan reduksi adalah pelepasan elektron.",
+          B: "Oksidasi adalah pelepasan elektron dan reduksi adalah pengikatan elektron.",
+          C: "Oksidasi dan reduksi sama-sama merupakan pelepasan elektron.",
+          D: "Oksidasi adalah pelepasan oksigen dan reduksi adalah pengikatan oksigen.",
+          E: "Oksidasi adalah penurunan bilangan oksidasi dan reduksi adalah kenaikan bilangan oksidasi."
+        },
+        answer: ["B"],
+        explanation: "Berdasarkan konsep serah terima elektron:\n• Oksidasi adalah peristiwa pelepasan elektron (mengakibatkan bilangan oksidasi naik).\n• Reduksi adalah peristiwa pengikatan/penerimaan elektron (mengakibatkan bilangan oksidasi turun)."
+      },
+      {
+        id: 2,
+        section: "redoks",
+        topic: "Reaksi Redoks",
+        multi: false,
+        question: "2. Reaksi autoredoks (disproporsionasi) adalah reaksi ….",
+        options: {
+          A: "dua zat berbeda yang sama-sama mengalami oksidasi",
+          B: "yang tidak melibatkan perubahan bilangan oksidasi",
+          C: "oksidator dan reduktornya berupa dua zat yang berbeda",
+          D: "satu zat mengalami oksidasi sekaligus reduksi",
+          E: "yang hanya terjadi pada senyawa organik"
+        },
+        answer: ["D"],
+        explanation: "Reaksi autoredoks (disproporsionasi) adalah reaksi redoks ketika satu jenis zat (unsur yang sama) bertindak sebagai reduktor sekaligus oksidator, sehingga sebagian mengalami kenaikan biloks (oksidasi) dan sebagian lagi mengalami penurunan biloks (reduksi)."
+      },
+      {
+        id: 3,
+        section: "redoks",
+        topic: "Bilangan Oksidasi",
+        multi: false,
+        question: "3. Bilangan oksidasi N dalam ion NH₄⁺ adalah ….",
+        options: {
+          A: "−5",
+          B: "−4",
+          C: "−3",
+          D: "+3",
+          E: "+5"
+        },
+        answer: ["C"],
+        explanation: "Langkah perhitungan:\nJumlah biloks unsur dalam ion poliatomik = muatan ion (+1).\nBiloks H dalam senyawa nonlogam = +1.\n\nBiloks N + 4 × (Biloks H) = +1\nBiloks N + 4(+1) = +1\nBiloks N + 4 = +1\nBiloks N = +1 − 4 = −3."
+      },
+      {
+        id: 4,
+        section: "redoks",
+        topic: "Reaksi Redoks",
+        multi: false,
+        question: "4. Pada reaksi Zn + CuSO₄ → ZnSO₄ + Cu, oksidator dan reduktor berturut-turut adalah ….",
+        options: {
+          A: "CuSO₄ dan Zn",
+          B: "Zn dan CuSO₄",
+          C: "ZnSO₄ dan Cu",
+          D: "Cu dan ZnSO₄",
+          E: "Zn dan Cu."
+        },
+        answer: ["A"],
+        explanation: "Analisis perubahan bilangan oksidasi:\n• Zn (biloks 0) → ZnSO₄ (biloks Zn = +2): mengalami kenaikan biloks (oksidasi), sehingga Zn adalah reduktor.\n• CuSO₄ (biloks Cu = +2) → Cu (biloks 0): mengalami penurunan biloks (reduksi), sehingga CuSO₄ adalah oksidator.\nJadi, oksidator dan reduktor berturut-turut adalah CuSO₄ dan Zn."
+      },
+      {
+        id: 5,
+        section: "redoks",
+        topic: "Penyetaraan Reaksi Redoks",
+        multi: false,
+        question: "5. Reaksi MnO₄⁻ + Fe²⁺ + H⁺ → Mn²⁺ + Fe³⁺ + H₂O setelah disetarakan memiliki koefisien Fe²⁺ sebesar ….",
+        options: {
+          A: "1",
+          B: "2",
+          C: "3",
+          D: "4",
+          E: "5"
+        },
+        answer: ["E"],
+        explanation: "Langkah penyetaraan setengah reaksi (suasana asam):\n• Reduksi: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O (×1)\n• Oksidasi: Fe²⁺ → Fe³⁺ + e⁻ (×5)\n\nPersamaan setara:\nMnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O\nJadi, koefisien Fe²⁺ adalah 5."
+      },
+      {
+        id: 6,
+        section: "redoks",
+        topic: "Reaksi Redoks",
+        multi: false,
+        question: "6. Reaksi berikut yang bukan reaksi redoks adalah ….",
+        options: {
+          A: "2Na + Cl₂ → 2NaCl",
+          B: "Mg + 2HCl → MgCl₂ + H₂",
+          C: "2H₂ + O₂ → 2H₂O",
+          D: "NaOH + HCl → NaCl + H₂O",
+          E: "Fe₂O₃ + 3CO → 2Fe + 3CO₂"
+        },
+        answer: ["D"],
+        explanation: "Pada reaksi netralisasi asam-basa: NaOH + HCl → NaCl + H₂O\n• Biloks Na = +1 (tetap +1)\n• Biloks O = −2 (tetap −2)\n• Biloks H = +1 (tetap +1)\n• Biloks Cl = −1 (tetap −1)\nTidak ada unsur yang mengalami perubahan bilangan oksidasi, sehingga bukan reaksi redoks."
+      },
+      {
+        id: 7,
+        section: "redoks",
+        topic: "Reaksi Redoks",
+        multi: false,
+        question: "7. Reaksi autoredoks ditunjukkan oleh reaksi ….",
+        options: {
+          A: "Zn + 2HCl → ZnCl₂ + H₂",
+          B: "Cl₂ + 2NaOH → NaCl + NaClO + H₂O",
+          C: "CuO + H₂ → Cu + H₂O",
+          D: "2Na + 2H₂O → 2NaOH + H₂",
+          E: "CaCO₃ → CaO + CO₂"
+        },
+        answer: ["B"],
+        explanation: "Pada reaksi Cl₂ + 2NaOH → NaCl + NaClO + H₂O:\n• Biloks Cl dalam Cl₂ = 0\n• Biloks Cl dalam NaCl = −1 (mengalami reduksi)\n• Biloks Cl dalam NaClO = +1 (mengalami oksidasi)\nKarena gas Cl₂ mengalami oksidasi sekaligus reduksi, reaksi ini adalah reaksi autoredoks."
+      },
+      {
+        id: 8,
+        section: "redoks",
+        topic: "Stoikiometri Redoks",
+        multi: false,
+        question: "8. Sebanyak 25 mL larutan FeSO₄ dititrasi dengan larutan KMnO₄ 0,02 M dalam suasana asam dan memerlukan 10 mL KMnO₄. Persamaan reaksi: MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O. Molaritas larutan FeSO₄ adalah … M.",
+        options: {
+          A: "0,01",
+          B: "0,02",
+          C: "0,04",
+          D: "0,08",
+          E: "0,2"
+        },
+        answer: ["C"],
+        explanation: "Langkah perhitungan:\n1. Hitung mol MnO₄⁻ (KMnO₄):\n   n(MnO₄⁻) = M × V = 0,02 M × 10 mL = 0,2 mmol\n2. Berdasarkan perbandingan koefisien (MnO₄⁻ : Fe²⁺ = 1 : 5):\n   n(Fe²⁺) = 5 × 0,2 mmol = 1,0 mmol\n3. Hitung molaritas FeSO₄:\n   M(FeSO₄) = n / V = 1,0 mmol / 25 mL = 0,04 M."
+      },
+      {
+        id: 9,
+        section: "redoks",
+        topic: "Reaksi Redoks",
+        multi: false,
+        question: "9. Perhatikan reaksi: 3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 4H₂O. Pernyataan yang benar adalah ….",
+        options: {
+          A: "Bilangan oksidasi Cu turun dari 0 menjadi +2.",
+          B: "Seluruh HNO₃ berperan sebagai oksidator.",
+          C: "NO adalah hasil oksidasi.",
+          D: "Hanya sebagian HNO₃ yang berperan sebagai oksidator.",
+          E: "Cu(NO₃)₂ adalah hasil reduksi."
+        },
+        answer: ["D"],
+        explanation: "Analisis reaksi:\n• Cu (0) → Cu(NO₃)₂ (+2): oksidasi.\n• Dari 8 mol HNO₃ (biloks N = +5), 6 mol ion NO₃⁻ tetap memiliki biloks N = +5 di dalam 3Cu(NO₃)₂ (berperan sebagai pembentuk garam/suasana asam), sedangkan hanya 2 mol HNO₃ yang berubah menjadi 2NO (biloks N = +2, reduksi).\nJadi, hanya sebagian HNO₃ yang berperan sebagai oksidator."
+      },
+      {
+        id: 10,
+        section: "redoks",
+        topic: "Penyetaraan Reaksi Redoks",
+        multi: false,
+        question: "10. Pada reaksi Cr₂O₇²⁻ + Fe²⁺ + H⁺ → Cr³⁺ + Fe³⁺ + H₂O (suasana asam), koefisien H⁺ setelah reaksi disetarakan adalah ….",
+        options: {
+          A: "7",
+          B: "14",
+          C: "16",
+          D: "21",
+          E: "28"
+        },
+        answer: ["B"],
+        explanation: "Langkah penyetaraan (suasana asam):\n• Reduksi: Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O (×1)\n• Oksidasi: Fe²⁺ → Fe³⁺ + e⁻ (×6)\n\nPersamaan setara:\nCr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O\nJadi, koefisien H⁺ adalah 14."
+      },
+      {
+        id: 11,
+        section: "redoks",
+        topic: "Stoikiometri Redoks",
+        multi: false,
+        question: "11. Banyaknya mol K₂Cr₂O₇ yang diperlukan untuk mengoksidasi 0,6 mol Fe²⁺ menjadi Fe³⁺ dalam suasana asam (Cr₂O₇²⁻ menjadi Cr³⁺) adalah … mol.",
+        options: {
+          A: "0,1",
+          B: "0,2",
+          C: "0,3",
+          D: "0,6",
+          E: "1,2"
+        },
+        answer: ["A"],
+        explanation: "Langkah perhitungan:\nPersamaan reaksi setara:\nCr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O\n\nPerbandingan koefisien Cr₂O₇²⁻ : Fe²⁺ = 1 : 6\nMol K₂Cr₂O₇ = (1 / 6) × mol Fe²⁺\nMol K₂Cr₂O₇ = (1 / 6) × 0,6 mol = 0,1 mol."
+      },
+      {
+        id: 12,
+        section: "redoks",
+        topic: "Bilangan Oksidasi",
+        multi: false,
+        question: "12. Dua siswa menentukan bilangan oksidasi Cl dalam KClO₄. Siswa X menyatakan +7, sedangkan siswa Y menyatakan +5 karena menganggap KClO₄ hanya mengandung 3 atom O. Evaluasi yang tepat terhadap kedua pendapat tersebut adalah ….",
+        options: {
+          A: "Siswa X benar karena (+1) + Cl + 4(−2) = 0 sehingga Cl = +7.",
+          B: "Siswa Y benar karena KClO₄ mengandung 3 atom O.",
+          C: "Keduanya salah karena bilangan oksidasi Cl adalah +1.",
+          D: "Keduanya benar karena bilangan oksidasi Cl dapat bervariasi.",
+          E: "Siswa X salah karena bilangan oksidasi Cl selalu −1."
+        },
+        answer: ["A"],
+        explanation: "Rumus kimia KClO₄ memiliki 1 atom K (+1), 1 atom Cl, dan 4 atom O (masing-masing −2).\nTotal biloks senyawa netral = 0:\n(+1) + Biloks Cl + 4(−2) = 0\n+1 + Biloks Cl − 8 = 0 → Biloks Cl = +7.\nMaka siswa X benar, sedangkan siswa Y keliru membaca jumlah atom O."
+      },
+      {
+        id: 13,
+        section: "redoks",
+        topic: "Reaksi Redoks",
+        multi: false,
+        question: "13. Seorang murid menyatakan bahwa NaOCl pada pemutih dan disinfektan bekerja sebagai reduktor karena dapat membunuh bakteri. Evaluasi yang tepat terhadap pernyataan tersebut adalah ….",
+        options: {
+          A: "Benar karena NaOCl melepas elektron kepada bakteri.",
+          B: "Benar karena bilangan oksidasi Cl pada NaOCl naik.",
+          C: "Benar karena membunuh bakteri berarti mereduksi bakteri.",
+          D: "Salah karena bilangan oksidasi Cl pada NaOCl tidak berubah.",
+          E: "Salah karena bilangan oksidasi Cl turun dari +1 menjadi −1 sehingga NaOCl berperan sebagai oksidator yang mengoksidasi komponen sel bakteri."
+        },
+        answer: ["E"],
+        explanation: "Dalam NaOCl, bilangan oksidasi Cl adalah +1. Saat bekerja sebagai pemutih/disinfektan, ion OCl⁻ tereduksi menjadi ion Cl⁻ (biloks Cl = −1). Karena mengalami reduksi (penurunan biloks dari +1 ke −1), NaOCl berperan sebagai oksidator kuat yang merusak/mengoksidasi komponen sel bakteri."
+      },
+      {
+        id: 14,
+        section: "redoks",
+        topic: "Korosi",
+        multi: false,
+        question: "14. Seorang murid akan merancang percobaan untuk membuktikan bahwa korosi besi memerlukan oksigen dan air. Rancangan yang paling tepat adalah ….",
+        options: {
+          A: "Tiga tabung berisi paku besi, semuanya direndam dalam air biasa pada suhu yang berbeda.",
+          B: "Satu tabung berisi paku besi dalam air dan udara, diamati selama satu bulan.",
+          C: "Tabung 1: paku dalam air yang telah dididihkan dan ditutup minyak (tanpa oksigen); tabung 2: paku dengan silika gel dalam tabung tertutup (tanpa air); tabung 3: paku dalam air dengan udara terbuka (kontrol).",
+          D: "Tabung 1: paku dalam air garam; tabung 2: paku dalam air gula; tabung 3: paku dalam air biasa.",
+          E: "Tabung 1: paku dicat; tabung 2: paku dilapisi seng; tabung 3: paku tanpa pelapis."
+        },
+        answer: ["C"],
+        explanation: "Untuk membuktikan kedua faktor (oksigen dan air) mutlak diperlukan:\n• Tabung 1 menguji kondisi ada air tetapi tanpa oksigen (air dididihkan untuk mengusir O₂ dan ditutup minyak) → tidak berkarat.\n• Tabung 2 menguji kondisi ada oksigen tetapi tanpa air (silika gel menyerap uap air) → tidak berkarat.\n• Tabung 3 sebagai kontrol dengan air dan oksigen → berkarat."
+      },
+      {
+        id: 15,
+        section: "redoks",
+        topic: "Reaksi Redoks",
+        multi: false,
+        question: "15. Industri tekstil menghasilkan limbah yang mengandung ion dikromat (Cr₂O₇²⁻, bilangan oksidasi Cr = +6). Rancangan pengolahan limbah yang paling tepat adalah ….",
+        options: {
+          A: "Menambahkan FeSO₄ pada suasana asam untuk mereduksi Cr⁶⁺ menjadi Cr³⁺, lalu menaikkan pH dengan kapur untuk mengendapkan Cr(OH)₃.",
+          B: "Menambahkan KMnO₄ untuk mengoksidasi Cr⁶⁺ menjadi bentuk yang lebih aman.",
+          C: "Mengalirkan gas Cl₂ ke dalam limbah agar Cr⁶⁺ berubah menjadi Cr³⁺.",
+          D: "Menambahkan air dalam jumlah banyak agar limbah encer lalu membuangnya ke sungai.",
+          E: "Menambahkan NaOH saja tanpa reduktor karena Cr⁶⁺ langsung mengendap menjadi Cr(OH)₃."
+        },
+        answer: ["A"],
+        explanation: "Ion Cr⁶⁺ (Cr₂O₇²⁻) sangat beracun dan larut dalam air. Pengolahannya dilakukan dengan menambahkan reduktor seperti FeSO₄ dalam suasana asam agar Cr⁶⁺ tereduksi menjadi Cr³⁺ yang jauh lebih rendah toksisitasnya, kemudian pH dinaikkan (misal dengan kapur/Ca(OH)₂) agar terbentuk endapan Cr(OH)₃ yang dapat dipisahkan."
+      },
+      {
+        id: 16,
+        section: "redoks",
+        topic: "Bilangan Oksidasi",
+        multi: true,
+        question: "16. Pernyataan yang benar tentang bilangan oksidasi adalah … (Pilih 2 jawaban benar)",
+        options: {
+          A: "Bilangan oksidasi Cr dalam K₂CrO₄ adalah +6.",
+          B: "Bilangan oksidasi Mn dalam MnO₂ adalah +2.",
+          C: "Bilangan oksidasi S dalam H₂SO₃ adalah +6.",
+          D: "Bilangan oksidasi Cl dalam HClO₃ adalah +5.",
+          E: "Bilangan oksidasi N dalam NH₃ adalah +3."
+        },
+        answer: ["A", "D"],
+        explanation: "Perhitungan masing-masing opsi:\n• A (Benar): K₂CrO₄ → 2(+1) + Cr + 4(−2) = 0 → Cr = +6.\n• B (Salah): MnO₂ → Mn + 2(−2) = 0 → Mn = +4.\n• C (Salah): H₂SO₃ → 2(+1) + S + 3(−2) = 0 → S = +4.\n• D (Benar): HClO₃ → (+1) + Cl + 3(−2) = 0 → Cl = +5.\n• E (Salah): NH₃ → N + 3(+1) = 0 → N = −3."
+      },
+      {
+        id: 17,
+        section: "redoks",
+        topic: "Reaksi Redoks",
+        multi: true,
+        question: "17. Perhatikan reaksi: Zn + 2HCl → ZnCl₂ + H₂. Pernyataan yang benar adalah … (Pilih 2 jawaban benar)",
+        options: {
+          A: "Zn mengalami reduksi.",
+          B: "Zn berperan sebagai reduktor.",
+          C: "Bilangan oksidasi Cl berubah dari −1 menjadi 0.",
+          D: "Ion H⁺ mengalami reduksi menjadi H₂.",
+          E: "ZnCl₂ adalah hasil reduksi."
+        },
+        answer: ["B", "D"],
+        explanation: "Analisis reaksi Zn + 2HCl → ZnCl₂ + H₂:\n• Zn (biloks 0) → Zn²⁺ dalam ZnCl₂ (biloks +2): mengalami oksidasi, sehingga Zn berperan sebagai reduktor (B benar) dan ZnCl₂ adalah hasil oksidasi.\n• H⁺ dalam HCl (biloks +1) → H₂ (biloks 0): mengalami reduksi (D benar).\n• Biloks Cl tetap −1."
+      },
+      {
+        id: 18,
+        section: "redoks",
+        topic: "Penyetaraan Reaksi Redoks",
+        multi: true,
+        question: "18. Persamaan reaksi setara: 2MnO₄⁻ + 6I⁻ + 4H₂O → 2MnO₂ + 3I₂ + 8OH⁻. Pernyataan yang benar adalah … (Pilih 2 jawaban benar)",
+        options: {
+          A: "Reaksi berlangsung dalam suasana asam.",
+          B: "Jumlah elektron yang berpindah adalah 6.",
+          C: "I⁻ mengalami reduksi.",
+          D: "Bilangan oksidasi Mn naik dari +4 menjadi +7.",
+          E: "MnO₄⁻ adalah oksidator dengan hasil reduksi MnO₂."
+        },
+        answer: ["B", "E"],
+        explanation: "Analisis persamaan setara:\n• Adanya ion OH⁻ menunjukkan reaksi berlangsung dalam suasana basa.\n• MnO₄⁻ (biloks Mn = +7) → MnO₂ (biloks Mn = +4): biloks turun 3 untuk tiap Mn. Karena ada 2 MnO₄⁻, total elektron yang ditangkap = 2 × 3e⁻ = 6e⁻. MnO₄⁻ adalah oksidator dengan hasil reduksi MnO₂ (E benar).\n• 6I⁻ (−1) → 3I₂ (0): melepas 6 elektron (oksidasi). Jadi jumlah elektron yang berpindah adalah 6 (B benar)."
+      },
+      {
+        id: 19,
+        section: "redoks",
+        topic: "Reaksi Redoks",
+        multi: true,
+        question: "19. Hasil percobaan: (1) besi dimasukkan ke larutan CuSO₄ dan terbentuk endapan tembaga; (2) tembaga dimasukkan ke larutan FeSO₄ dan tidak terjadi reaksi; (3) seng dimasukkan ke larutan FeSO₄ dan terbentuk endapan besi. Kesimpulan yang benar adalah … (Pilih 2 jawaban benar)",
+        options: {
+          A: "Cu merupakan reduktor yang lebih kuat daripada Fe.",
+          B: "Fe merupakan reduktor yang lebih kuat daripada Zn.",
+          C: "Urutan kekuatan reduktor adalah Zn > Fe > Cu.",
+          D: "Cu²⁺ tidak dapat mengoksidasi Fe.",
+          E: "Zn dapat mereduksi Fe²⁺ karena Zn lebih mudah teroksidasi daripada Fe."
+        },
+        answer: ["C", "E"],
+        explanation: "Analisis urutan kereaktifan (deret Volta):\n• Percobaan (1): Fe + Cu²⁺ → Fe²⁺ + Cu (bereaksi, maka Fe lebih mudah teroksidasi/reduktor lebih kuat dari Cu: Fe > Cu).\n• Percobaan (3): Zn + Fe²⁺ → Zn²⁺ + Fe (bereaksi, maka Zn reduktor lebih kuat dari Fe: Zn > Fe).\n• Kesimpulan: urutan kekuatan reduktor adalah Zn > Fe > Cu (C benar), dan Zn dapat mereduksi Fe²⁺ karena lebih mudah teroksidasi daripada Fe (E benar)."
+      },
+      {
+        id: 20,
+        section: "redoks",
+        topic: "Reaksi Redoks",
+        multi: true,
+        question: "20. Perhatikan dua reaksi berikut: (1) H₂O₂ + 2KI + H₂SO₄ → I₂ + K₂SO₄ + 2H₂O; (2) 2KMnO₄ + 5H₂O₂ + 3H₂SO₄ → 2MnSO₄ + K₂SO₄ + 5O₂ + 8H₂O. Pernyataan yang benar adalah … (Pilih 2 jawaban benar)",
+        options: {
+          A: "Pada reaksi (1), H₂O₂ berperan sebagai oksidator.",
+          B: "Pada reaksi (1), H₂O₂ berperan sebagai reduktor.",
+          C: "Pada reaksi (2), H₂O₂ berperan sebagai oksidator.",
+          D: "Bilangan oksidasi O dalam H₂O₂ tidak berubah pada kedua reaksi.",
+          E: "Pada reaksi (2), bilangan oksidasi O naik dari −1 menjadi 0 sehingga H₂O₂ berperan sebagai reduktor."
+        },
+        answer: ["A", "E"],
+        explanation: "Pada senyawa peroksida (H₂O₂), biloks O = −1.\n• Reaksi (1): O dalam H₂O₂ (−1) berubah menjadi O dalam H₂O (−2). Biloks turun (reduksi), sehingga H₂O₂ berperan sebagai oksidator (A benar).\n• Reaksi (2): O dalam H₂O₂ (−1) berubah menjadi gas O₂ (0). Biloks naik (oksidasi), sehingga H₂O₂ berperan sebagai reduktor (E benar)."
+      },
+
+      // ==================== BAGIAN 2: SEL VOLTA, KOROSI, ELEKTROLISIS, FARADAY (21 - 40) ====================
+      {
+        id: 21,
+        section: "volta",
+        topic: "Sel Volta",
+        multi: false,
+        question: "1. Pernyataan yang benar tentang sel Volta adalah ….",
+        options: {
+          A: "Anode adalah tempat terjadinya reduksi.",
+          B: "Katode bermuatan negatif dan terjadi oksidasi.",
+          C: "Anode adalah tempat terjadinya oksidasi dan bermuatan negatif.",
+          D: "Energi listrik diubah menjadi energi kimia.",
+          E: "Reaksi di dalam sel berlangsung tidak spontan."
+        },
+        answer: ["C"],
+        explanation: "Pada sel Volta (sel galvani):\n• Reaksi redoks berlangsung spontan mengubah energi kimia menjadi energi listrik.\n• Anode adalah elektrode negatif (−) tempat terjadinya reaksi oksidasi (KPAN: Katode Positif, Anode Negatif)."
+      },
+      {
+        id: 22,
+        section: "volta",
+        topic: "Korosi",
+        multi: false,
+        question: "2. Faktor yang mempercepat korosi besi adalah ….",
+        options: {
+          A: "kondisi kering dan tanpa oksigen",
+          B: "suhu sangat rendah tanpa air",
+          C: "pelapisan dengan seng",
+          D: "adanya oksigen, air, dan elektrolit seperti garam",
+          E: "pengecatan permukaan besi"
+        },
+        answer: ["D"],
+        explanation: "Korosi besi adalah proses elektrokimia yang membutuhkan air (H₂O) dan oksigen (O₂). Keberadaan zat elektrolit (seperti larutan garam NaCl atau hujan asam) mempercepat aliran ion sehingga mempercepat laju perkaratan besi."
+      },
+      {
+        id: 23,
+        section: "volta",
+        topic: "Sel Volta",
+        multi: false,
+        question: "3. Perhatikan notasi sel: Zn(s) | Zn²⁺(aq) || Cu²⁺(aq) | Cu(s). Reaksi sel yang terjadi adalah ….",
+        options: {
+          A: "Cu + Zn²⁺ → Cu²⁺ + Zn",
+          B: "Zn + Cu²⁺ → Zn²⁺ + Cu",
+          C: "Zn²⁺ + Cu²⁺ → Zn + Cu",
+          D: "Zn + Cu → Zn²⁺ + Cu²⁺",
+          E: "Zn²⁺ + Cu → Zn + Cu²⁺"
+        },
+        answer: ["B"],
+        explanation: "Aturan notasi sel Volta: Anode (oksidasi) || Katode (reduksi).\n• Anode (kiri): Zn(s) → Zn²⁺(aq) + 2e⁻\n• Katode (kanan): Cu²⁺(aq) + 2e⁻ → Cu(s)\nReaksi total sel: Zn + Cu²⁺ → Zn²⁺ + Cu."
+      },
+      {
+        id: 24,
+        section: "volta",
+        topic: "Sel Volta",
+        multi: false,
+        question: "4. Diketahui E° Mg²⁺|Mg = −2,37 V; Zn²⁺|Zn = −0,76 V; Cu²⁺|Cu = +0,34 V; Ag⁺|Ag = +0,80 V. Reaksi yang berlangsung spontan adalah ….",
+        options: {
+          A: "Cu + Zn²⁺ → Cu²⁺ + Zn",
+          B: "Ag + Mg²⁺ → Ag⁺ + Mg",
+          C: "Zn + Cu²⁺ → Zn²⁺ + Cu",
+          D: "Cu + Mg²⁺ → Cu²⁺ + Mg",
+          E: "Ag + Cu²⁺ → Ag⁺ + Cu"
+        },
+        answer: ["C"],
+        explanation: "Reaksi berlangsung spontan jika E°sel > 0 (E°katode − E°anode > 0):\n• Opsi C: Zn teroksidasi (anode, −0,76 V) dan Cu²⁺ tereduksi (katode, +0,34 V).\n  E°sel = +0,34 V − (−0,76 V) = +1,10 V (positif → spontan).\n• Opsi lainnya menghasilkan E°sel bertanda negatif (tidak spontan)."
+      },
+      {
+        id: 25,
+        section: "elektrolisis",
+        topic: "Elektrolisis",
+        multi: false,
+        question: "5. Larutan CuSO₄ dielektrolisis dengan elektrode inert. Gas yang dihasilkan di anode adalah ….",
+        options: {
+          A: "H₂",
+          B: "O₂",
+          C: "SO₂",
+          D: "SO₃",
+          E: "Cl₂"
+        },
+        answer: ["B"],
+        explanation: "Pada elektrolisis larutan CuSO₄ dengan elektrode inert (Pt/C):\n• Di anode, anion SO₄²⁻ merupakan sisa asam oksi sehingga tidak teroksidasi; yang teroksidasi adalah air (H₂O):\n  2H₂O(l) → 4H⁺(aq) + O₂(g) + 4e⁻\nJadi, gas yang dihasilkan di anode adalah oksigen (O₂)."
+      },
+      {
+        id: 26,
+        section: "elektrolisis",
+        topic: "Hukum Faraday",
+        multi: false,
+        question: "6. Arus 5 A dialirkan ke dalam larutan CuSO₄ selama 1.930 detik. Massa Cu yang mengendap di katode adalah … gram.",
+        options: {
+          A: "3,175",
+          B: "6,35",
+          C: "9,525",
+          D: "31,75",
+          E: "63,5"
+        },
+        answer: ["A"],
+        explanation: "Rumus Hukum Faraday I:\nw = (e × i × t) / 96.500\n\nDiketahui:\n• Reaksi katode: Cu²⁺ + 2e⁻ → Cu (valensi n = 2)\n• e = Ar Cu / n = 63,5 / 2 = 31,75\n• i = 5 A, t = 1.930 s\n\nPerhitungan:\nw = (31,75 × 5 × 1.930) / 96.500\nw = 31,75 × (9.650 / 96.500) = 31,75 × 0,1 = 3,175 gram."
+      },
+      {
+        id: 27,
+        section: "elektrolisis",
+        topic: "Hukum Faraday",
+        multi: false,
+        question: "7. Larutan H₂SO₄ dielektrolisis dengan elektrode inert menggunakan arus 2 A selama 9.650 detik. Volume gas O₂ yang terbentuk di anode pada keadaan STP adalah … L.",
+        options: {
+          A: "0,28",
+          B: "0,56",
+          C: "0,84",
+          D: "1,12",
+          E: "2,24"
+        },
+        answer: ["D"],
+        explanation: "Langkah perhitungan:\n1. Hitung mol elektron (F):\n   n(e⁻) = (i × t) / 96.500 = (2 × 9.650) / 96.500 = 0,2 mol\n2. Reaksi di anode (oksidasi air):\n   2H₂O → 4H⁺ + O₂ + 4e⁻\n   Perbandingan koefisien O₂ : e⁻ = 1 : 4\n   n(O₂) = (1 / 4) × 0,2 mol = 0,05 mol\n3. Volume O₂ pada STP (22,4 L/mol):\n   V(O₂) = 0,05 mol × 22,4 L/mol = 1,12 L."
+      },
+      {
+        id: 28,
+        section: "volta",
+        topic: "Sel Volta",
+        multi: false,
+        question: "8. Sel Volta tersusun dari setengah sel Mg|Mg²⁺ (E° = −2,37 V) dan Ni|Ni²⁺ (E° = −0,25 V). Elektrode yang berperan sebagai anode dan harga E° sel berturut-turut adalah ….",
+        options: {
+          A: "Ni dan +2,12 V",
+          B: "Mg dan +2,12 V",
+          C: "Mg dan −2,12 V",
+          D: "Ni dan −2,12 V",
+          E: "Mg dan +2,62 V"
+        },
+        answer: ["B"],
+        explanation: "Langkah perhitungan:\n• Anode adalah elektrode dengan E° lebih kecil (lebih negatif): Mg (−2,37 V).\n• Katode adalah elektrode dengan E° lebih besar: Ni (−0,25 V).\n• E°sel = E°katode − E°anode\n  E°sel = −0,25 V − (−2,37 V) = +2,12 V."
+      },
+      {
+        id: 29,
+        section: "volta",
+        topic: "Sel Volta",
+        multi: false,
+        question: "9. Diketahui E° Zn²⁺|Zn = −0,76 V; Cu²⁺|Cu = +0,34 V; dan Ag⁺|Ag = +0,80 V. Berdasarkan data tersebut, pernyataan yang benar adalah ….",
+        options: {
+          A: "Zn²⁺ dapat mengoksidasi Cu.",
+          B: "Ag dapat mereduksi Zn²⁺.",
+          C: "Cu dapat mereduksi Zn²⁺.",
+          D: "Ag⁺ merupakan reduktor terkuat.",
+          E: "Zn merupakan reduktor terkuat dan Ag⁺ merupakan oksidator terkuat."
+        },
+        answer: ["E"],
+        explanation: "Hubungan harga E° dengan kekuatan oksidator/reduktor:\n• Semakin kecil (negatif) nilai E°, logam semakin mudah teroksidasi → reduktor terkuat (Zn, E° = −0,76 V).\n• Semakin besar (positif) nilai E°, ion semakin mudah tereduksi → oksidator terkuat (Ag⁺, E° = +0,80 V)."
+      },
+      {
+        id: 30,
+        section: "volta",
+        topic: "Sel Volta",
+        multi: false,
+        question: "10. Diketahui E° Mg²⁺|Mg = −2,37 V; Zn²⁺|Zn = −0,76 V; Cu²⁺|Cu = +0,34 V; Ag⁺|Ag = +0,80 V. Pasangan elektrode yang menghasilkan E° sel terbesar adalah ….",
+        options: {
+          A: "Mg dan Ag",
+          B: "Mg dan Zn",
+          C: "Zn dan Cu",
+          D: "Cu dan Ag",
+          E: "Zn dan Ag"
+        },
+        answer: ["A"],
+        explanation: "Nilai E°sel terbesar diperoleh dengan memasangkan elektrode yang memiliki E° paling positif (katode) dan E° paling negatif (anode):\n• Katode: Ag (+0,80 V)\n• Anode: Mg (−2,37 V)\n• E°sel = +0,80 V − (−2,37 V) = +3,17 V."
+      },
+      {
+        id: 31,
+        section: "elektrolisis",
+        topic: "Elektrolisis & Faraday",
+        multi: false,
+        question: "11. Sebanyak 1 L larutan NaCl dielektrolisis dengan elektrode inert menggunakan arus 1 A selama 9.650 detik. Volume larutan dianggap tetap dan gas Cl₂ yang terbentuk tidak bereaksi dengan larutan. pH larutan setelah elektrolisis adalah ….",
+        options: {
+          A: "1",
+          B: "7",
+          C: "11",
+          D: "12",
+          E: "13"
+        },
+        answer: ["E"],
+        explanation: "Langkah perhitungan:\n1. Mol elektron = (i × t) / 96.500 = (1 × 9.650) / 96.500 = 0,1 mol.\n2. Reaksi di katode (reduksi air karena Na⁺ golongan IA):\n   2H₂O + 2e⁻ → H₂ + 2OH⁻\n   Perbandingan OH⁻ : e⁻ = 2 : 2 = 1 : 1 → n(OH⁻) = 0,1 mol.\n3. [OH⁻] = 0,1 mol / 1 L = 10⁻¹ M.\n4. pOH = −log(10⁻¹) = 1 → pH = 14 − 1 = 13."
+      },
+      {
+        id: 32,
+        section: "volta",
+        topic: "Sel Volta",
+        multi: false,
+        question: "12. Pada sel Volta Zn|Zn²⁺||Cu²⁺|Cu, seorang murid menyatakan bahwa elektron mengalir dari elektrode Cu ke elektrode Zn melalui kawat. Evaluasi yang tepat terhadap pernyataan tersebut adalah ….",
+        options: {
+          A: "Benar, karena Cu adalah anode.",
+          B: "Benar, karena Cu memiliki E° lebih besar.",
+          C: "Salah, karena elektron mengalir melalui jembatan garam.",
+          D: "Salah, karena Zn adalah anode (oksidasi) sehingga elektron mengalir dari Zn ke Cu.",
+          E: "Salah, karena tidak ada aliran elektron pada sel Volta."
+        },
+        answer: ["D"],
+        explanation: "Pada sel Volta Zn|Zn²⁺||Cu²⁺|Cu, Zn bertindak sebagai anode yang mengalami oksidasi (melepas elektron: Zn → Zn²⁺ + 2e⁻). Elektron yang dilepas mengalir melalui penghantar luar (kawat) dari anode (Zn) menuju katode (Cu)."
+      },
+      {
+        id: 33,
+        section: "elektrolisis",
+        topic: "Elektrolisis",
+        multi: false,
+        question: "13. Seorang murid menyepuh sendok besi dengan perak menggunakan larutan AgNO₃. Ia menghubungkan sendok ke kutub positif sumber arus dan batang perak ke kutub negatif. Evaluasi yang tepat adalah ….",
+        options: {
+          A: "Salah, seharusnya sendok dihubungkan ke kutub negatif (katode) dan batang perak ke kutub positif (anode).",
+          B: "Benar, karena sendok harus menjadi anode.",
+          C: "Benar, karena perak harus menjadi katode.",
+          D: "Salah, karena penyepuhan tidak memerlukan arus listrik.",
+          E: "Salah, karena larutan harus berupa NaCl."
+        },
+        answer: ["A"],
+        explanation: "Pada penyepuhan (elektroplating):\n• Benda yang akan dilapisi (sendok besi) harus dijadikan katode (kutub negatif) agar ion Ag⁺ tereduksi dan melapisi permukaan sendok (Ag⁺ + e⁻ → Ag).\n• Logam pelapis (batang perak) dijadikan anode (kutub positif) agar teroksidasi menyuplai ion Ag⁺ ke larutan."
+      },
+      {
+        id: 34,
+        section: "volta",
+        topic: "Sel Volta",
+        multi: false,
+        question: "14. Seorang murid akan merancang sel Volta dengan potensial sel sekitar 1,10 V. Diketahui E° Zn²⁺|Zn = −0,76 V; Fe²⁺|Fe = −0,44 V; Cu²⁺|Cu = +0,34 V; Ag⁺|Ag = +0,80 V. Rancangan yang paling tepat adalah ….",
+        options: {
+          A: "Anode Cu dalam larutan CuSO₄ dan katode Zn dalam larutan ZnSO₄, dihubungkan jembatan garam.",
+          B: "Anode Fe dalam larutan FeSO₄ dan katode Ag dalam larutan AgNO₃, dihubungkan jembatan garam.",
+          C: "Anode Zn dalam larutan ZnSO₄ dan katode Cu dalam larutan CuSO₄, dihubungkan kawat dan jembatan garam.",
+          D: "Zn dan Cu dicelupkan ke dalam larutan ZnSO₄ yang sama tanpa jembatan garam.",
+          E: "Anode Zn dalam larutan ZnSO₄ dan katode Fe dalam larutan FeSO₄, dihubungkan jembatan garam."
+        },
+        answer: ["C"],
+        explanation: "Perhitungan potensial sel:\n• Pasangan Zn (anode, −0,76 V) dan Cu (katode, +0,34 V):\n  E°sel = +0,34 V − (−0,76 V) = +1,10 V.\n• Kedua setengah sel harus dicelupkan pada larutan ionnya masing-masing (Zn dalam ZnSO₄, Cu dalam CuSO₄) serta dihubungkan dengan kawat penghantar dan jembatan garam agar rangkaian tertutup."
+      },
+      {
+        id: 35,
+        section: "elektrolisis",
+        topic: "Elektrolisis & Faraday",
+        multi: false,
+        question: "15. Seorang murid akan merancang penyepuhan cincin besi dengan nikel hingga mengendap 5,9 gram Ni (Ar = 59) menggunakan arus 5 A. Rancangan yang tepat adalah ….",
+        options: {
+          A: "Anode batang Ni, katode cincin besi, elektrolit larutan NiSO₄, arus 5 A selama 3.860 detik.",
+          B: "Anode cincin besi, katode batang Ni, elektrolit larutan NiSO₄, arus 5 A selama 3.860 detik.",
+          C: "Anode batang Ni, katode cincin besi, elektrolit larutan NaCl, arus 5 A selama 3.860 detik.",
+          D: "Anode batang Ni, katode cincin besi, elektrolit larutan NiSO₄, arus 5 A selama 1.930 detik.",
+          E: "Anode batang Ni, katode cincin besi, elektrolit larutan NiSO₄, arus 5 A selama 7.720 detik."
+        },
+        answer: ["A"],
+        explanation: "1. Susunan sel penyepuhan:\n   Anode = batang Ni (pelapis), Katode = cincin besi (yang dilapisi), Elektrolit = garam nikel (NiSO₄).\n2. Perhitungan waktu (t) dengan Hukum Faraday I (Ni²⁺ + 2e⁻ → Ni, n = 2):\n   w = (Ar / n) × (i × t / 96.500)\n   5,9 = (59 / 2) × (5 × t / 96.500)\n   5,9 = 29,5 × (5t / 96.500)\n   0,2 = 5t / 96.500 → 5t = 19.300 → t = 3.860 detik."
+      },
+      {
+        id: 36,
+        section: "volta",
+        topic: "Sel Volta",
+        multi: true,
+        question: "16. Sel Volta tersusun dari Mg|Mg²⁺ (E° = −2,37 V) dan Ni|Ni²⁺ (E° = −0,25 V) dengan notasi Mg|Mg²⁺||Ni²⁺|Ni. Pernyataan yang benar adalah … (Pilih 2 jawaban benar)",
+        options: {
+          A: "Mg bertindak sebagai anode.",
+          B: "E° sel = +2,12 V.",
+          C: "Elektron mengalir dari elektrode Ni ke Mg.",
+          D: "Massa elektrode Mg bertambah.",
+          E: "Konsentrasi Ni²⁺ dalam larutan bertambah."
+        },
+        answer: ["A", "B"],
+        explanation: "Analisis sel Mg|Mg²⁺||Ni²⁺|Ni:\n• Anode (kiri) = Mg mengalami oksidasi (Mg → Mg²⁺ + 2e⁻), sehingga massa Mg berkurang (A benar, D salah).\n• Katode (kanan) = Ni mengalami reduksi (Ni²⁺ + 2e⁻ → Ni), sehingga konsentrasi Ni²⁺ berkurang.\n• Elektron mengalir dari anode (Mg) ke katode (Ni).\n• E°sel = −0,25 V − (−2,37 V) = +2,12 V (B benar)."
+      },
+      {
+        id: 37,
+        section: "elektrolisis",
+        topic: "Elektrolisis",
+        multi: true,
+        question: "17. Larutan KI dielektrolisis menggunakan elektrode inert. Pernyataan yang benar adalah … (Pilih 2 jawaban benar)",
+        options: {
+          A: "Di katode terbentuk I₂.",
+          B: "Di katode terjadi reaksi 2H₂O + 2e⁻ → H₂ + 2OH⁻.",
+          C: "Di anode terbentuk gas O₂.",
+          D: "Di anode terjadi reaksi 2I⁻ → I₂ + 2e⁻.",
+          E: "Ion K⁺ tereduksi menjadi logam K di katode."
+        },
+        answer: ["B", "D"],
+        explanation: "Elektrolisis larutan KI dengan elektrode inert:\n• Katode (kation K⁺ adalah logam aktif golongan IA, sehingga air yang tereduksi):\n  2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq) (B benar).\n• Anode (anion halida I⁻ teroksidasi membentuk iodin):\n  2I⁻(aq) → I₂(s/aq) + 2e⁻ (D benar)."
+      },
+      {
+        id: 38,
+        section: "volta",
+        topic: "Korosi",
+        multi: true,
+        question: "18. Besi (E° = −0,44 V) pada pipa A dilapisi seng (E° = −0,76 V), sedangkan besi pada kaleng B dilapisi timah (E° = −0,14 V). Pernyataan yang benar jika lapisan kedua logam tergores adalah … (Pilih 2 jawaban benar)",
+        options: {
+          A: "Seng tetap melindungi besi karena seng lebih mudah teroksidasi daripada besi.",
+          B: "Timah tetap melindungi besi secara katodik.",
+          C: "Besi pada pipa A berkarat lebih cepat daripada besi tanpa lapisan.",
+          D: "Besi pada kaleng B lebih cepat berkarat karena besi menjadi anode.",
+          E: "Seng memiliki E° lebih positif daripada besi."
+        },
+        answer: ["A", "D"],
+        explanation: "Prinsip perlindungan katodik:\n• Pipa A (Fe dilapisi Zn): E° Zn (−0,76 V) < E° Fe (−0,44 V), sehingga saat tergores, Zn menjadi anode yang lebih mudah teroksidasi dan melindungi besi (A benar).\n• Kaleng B (Fe dilapisi Sn): E° Fe (−0,44 V) < E° Sn (−0,14 V), sehingga saat tergores, besi menjadi anode yang lebih mudah teroksidasi dan justru berkarat lebih cepat (D benar)."
+      },
+      {
+        id: 39,
+        section: "volta",
+        topic: "Sel Volta (Aki)",
+        multi: true,
+        question: "19. Pernyataan yang benar tentang aki timbal-asam adalah … (Pilih 2 jawaban benar)",
+        options: {
+          A: "Saat digunakan (discharge), aki bekerja sebagai sel Volta.",
+          B: "Saat diisi ulang (charge), aki bekerja sebagai sel Volta.",
+          C: "Saat diisi ulang, aki bekerja sebagai sel elektrolisis sehingga reaksinya dapat dibalik.",
+          D: "Aki tergolong sel primer yang tidak dapat diisi ulang.",
+          E: "Saat discharge, PbSO₄ terurai menjadi Pb dan PbO₂."
+        },
+        answer: ["A", "C"],
+        explanation: "Aki (akumulator) timbal-asam merupakan sel sekunder (dapat diisi ulang):\n• Saat digunakan (discharge): reaksi kimia spontan menghasilkan arus listrik → bekerja sebagai sel Volta (A benar), mengubah Pb dan PbO₂ menjadi PbSO₄.\n• Saat diisi ulang (charge): dialiri arus listrik dari luar untuk membalik reaksi (PbSO₄ kembali menjadi Pb dan PbO₂) → bekerja sebagai sel elektrolisis (C benar)."
+      },
+      {
+        id: 40,
+        section: "elektrolisis",
+        topic: "Hukum Faraday",
+        multi: true,
+        question: "20. Arus 5 A dialirkan selama 1.930 detik ke dalam larutan CuSO₄ (Ar Cu = 63,5). Siswa X menghitung massa Cu = 3,175 gram, sedangkan siswa Y menghitung 6,35 gram karena menganggap 1 mol e⁻ menghasilkan 1 mol Cu. Evaluasi yang benar adalah … (Pilih 2 jawaban benar)",
+        options: {
+          A: "Perhitungan siswa Y benar.",
+          B: "Perhitungan siswa X benar.",
+          C: "Kedua siswa salah karena Cu mengendap di anode.",
+          D: "Siswa Y salah karena setiap 1 mol Cu memerlukan 2 mol elektron.",
+          E: "Kedua siswa benar karena hasilnya bergantung pada metode."
+        },
+        answer: ["B", "D"],
+        explanation: "Reaksi reduksi ion tembaga(II) di katode:\nCu²⁺(aq) + 2e⁻ → Cu(s)\n• Untuk mengendapkan 1 mol Cu diperlukan 2 mol elektron (valensi = 2).\n• Mol e⁻ = (5 × 1.930) / 96.500 = 0,1 mol.\n• Mol Cu = 0,1 mol / 2 = 0,05 mol → massa Cu = 0,05 × 63,5 = 3,175 gram.\nMaka perhitungan siswa X benar (B) dan siswa Y salah karena mengabaikan valensi 2 elektron per mol Cu (D)."
+      }
+    ];
+
+    const STORAGE_KEY = "kimia_xii_redoks_elektrokimia_v1";
+
+    let appState = {
+      selectedMode: "all",
+      activeQuestionIds: QUESTIONS.map(q => q.id),
+      currentIndex: 0,
+      userAnswers: {},   // { [id]: ["A"] }
+      checkedMap: {},    // { [id]: true }
+      flaggedMap: {},    // { [id]: true }
+      hasActiveSession: false
+    };
+
+    // Load saved progress from LocalStorage
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed
+          };
+          if (!Array.isArray(appState.activeQuestionIds) || appState.activeQuestionIds.length === 0) {
+            appState.activeQuestionIds = QUESTIONS.map(q => q.id);
+          }
+        }
+      } catch (e) {
+        console.warn("Gagal memuat LocalStorage:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Gagal menyimpan LocalStorage:", e);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    // Helper: Check if answer is correct
+    function isQuestionCorrect(q) {
+      const chosen = appState.userAnswers[q.id] || [];
+      if (chosen.length !== q.answer.length) return false;
+      const sortedChosen = [...chosen].sort();
+      const sortedKey = [...q.answer].sort();
+      return sortedChosen.every((val, idx) => val === sortedKey[idx]);
+    }
+
+    function isQuestionAnswered(q) {
+      const chosen = appState.userAnswers[q.id] || [];
+      if (q.multi) {
+        return chosen.length === 2;
+      }
+      return chosen.length === 1;
+    }
+
+    // View Switching
+    function switchView(viewName) {
+      document.getElementById("viewDashboard").classList.add("hidden");
+      document.getElementById("viewQuiz").classList.add("hidden");
+      document.getElementById("viewResults").classList.add("hidden");
+      document.getElementById("viewReview").classList.add("hidden");
+
+      const btnTopHome = document.getElementById("btnTopHome");
+      if (viewName === "dashboard") {
+        btnTopHome.classList.add("hidden");
+        updateDashboard();
+        document.getElementById("viewDashboard").classList.remove("hidden");
+      } else {
+        btnTopHome.classList.remove("hidden");
+        document.getElementById("view" + viewName.charAt(0).toUpperCase() + viewName.slice(1)).classList.remove("hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Update Dashboard UI
+    function updateDashboard() {
+      const total = QUESTIONS.length;
+      let answeredCount = 0;
+      QUESTIONS.forEach(q => {
+        if (isQuestionAnswered(q)) answeredCount++;
+      });
+      const unansweredCount = total - answeredCount;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statAnswered").textContent = answeredCount;
+      document.getElementById("statUnanswered").textContent = unansweredCount;
+      document.getElementById("statProgressText").textContent = `${pct}% (${answeredCount}/${total})`;
+      document.getElementById("statProgressBar").style.width = `${pct}%`;
+
+      document.getElementById("countModeAll").textContent = `${QUESTIONS.length} Soal`;
+      document.getElementById("countModeRedoks").textContent = `${QUESTIONS.filter(q => q.section === "redoks").length} Soal`;
+      document.getElementById("countModeVolta").textContent = `${QUESTIONS.filter(q => q.section === "volta").length} Soal`;
+      document.getElementById("countModeElektrolisis").textContent = `${QUESTIONS.filter(q => q.section === "elektrolisis").length} Soal`;
+
+      // Highlight selected mode card
+      document.querySelectorAll(".mode-card").forEach(card => {
+        card.classList.toggle("selected", card.dataset.mode === appState.selectedMode);
+      });
+
+      // Continue button visibility
+      const btnContinue = document.getElementById("btnContinuePractice");
+      const hasAnyProgress = appState.hasActiveSession || answeredCount > 0 || Object.keys(appState.flaggedMap).length > 0;
+      if (hasAnyProgress) {
+        btnContinue.classList.remove("hidden");
+      } else {
+        btnContinue.classList.add("hidden");
+      }
+    }
+
+    function getQuestionsByMode(mode) {
+      if (mode === "redoks") return QUESTIONS.filter(q => q.section === "redoks");
+      if (mode === "volta") return QUESTIONS.filter(q => q.section === "volta");
+      if (mode === "elektrolisis") return QUESTIONS.filter(q => q.section === "elektrolisis");
+      return QUESTIONS;
+    }
+
+    function getModeDisplayName(mode) {
+      const map = {
+        all: "Semua Soal",
+        redoks: "Materi Redoks",
+        volta: "Materi Sel Volta",
+        elektrolisis: "Materi Elektrolisis",
+        wrong: "Latihan Soal Salah"
+      };
+      return map[mode] || "Semua Soal";
+    }
+
+    // Start Practice
+    function startPractice(mode, resetModeAnswers = false) {
+      const list = getQuestionsByMode(mode);
+      if (resetModeAnswers) {
+        list.forEach(q => {
+          delete appState.userAnswers[q.id];
+          delete appState.checkedMap[q.id];
+          delete appState.flaggedMap[q.id];
+        });
+      }
+      appState.selectedMode = mode;
+      appState.activeQuestionIds = list.map(q => q.id);
+      appState.currentIndex = 0;
+      appState.hasActiveSession = true;
+      saveState();
+      renderQuiz();
+      switchView("quiz");
+    }
+
+    function continuePractice() {
+      if (!appState.activeQuestionIds || appState.activeQuestionIds.length === 0) {
+        appState.activeQuestionIds = getQuestionsByMode(appState.selectedMode).map(q => q.id);
+      }
+      if (appState.currentIndex >= appState.activeQuestionIds.length) {
+        appState.currentIndex = 0;
+      }
+      renderQuiz();
+      switchView("quiz");
+    }
+
+    // Render Active Question & Navigator
+    function renderQuiz() {
+      const qId = appState.activeQuestionIds[appState.currentIndex];
+      const q = QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      const total = appState.activeQuestionIds.length;
+      const idx = appState.currentIndex;
+
+      document.getElementById("quizCounter").textContent = `Soal ${idx + 1} dari ${total}`;
+      document.getElementById("quizTopicBadge").textContent = q.topic;
+      document.getElementById("navModeLabel").textContent = getModeDisplayName(appState.selectedMode);
+
+      const multiBadge = document.getElementById("quizMultiBadge");
+      if (q.multi) {
+        multiBadge.classList.remove("hidden");
+      } else {
+        multiBadge.classList.add("hidden");
+      }
+
+      // Status Badge
+      const statusBadge = document.getElementById("quizStatusBadge");
+      const isFlagged = !!appState.flaggedMap[q.id];
+      const isAnswered = isQuestionAnswered(q);
+      const chosen = appState.userAnswers[q.id] || [];
+
+      if (isFlagged) {
+        statusBadge.className = "pill-badge pill-status-flagged";
+        statusBadge.textContent = "Ditandai";
+      } else if (isAnswered) {
+        statusBadge.className = "pill-badge pill-status-answered";
+        statusBadge.textContent = "Sudah Dijawab";
+      } else if (q.multi && chosen.length === 1) {
+        statusBadge.className = "pill-badge pill-status-unanswered";
+        statusBadge.textContent = "Pilih 1 Lagi";
+      } else {
+        statusBadge.className = "pill-badge pill-status-unanswered";
+        statusBadge.textContent = "Belum Dijawab";
+      }
+
+      // Flag button state
+      const btnFlag = document.getElementById("btnFlag");
+      btnFlag.classList.toggle("active", isFlagged);
+      btnFlag.textContent = isFlagged ? "★ Ditandai" : "☆ Tandai";
+
+      // Question Text
+      document.getElementById("quizQuestionText").textContent = q.question;
+
+      // Options
+      const optionsList = document.getElementById("quizOptionsList");
+      optionsList.innerHTML = "";
+      const isChecked = !!appState.checkedMap[q.id];
+
+      Object.entries(q.options).forEach(([key, text]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-card";
+
+        const isSelected = chosen.includes(key);
+        const isCorrectKey = q.answer.includes(key);
+
+        if (isSelected) btn.classList.add("selected");
+
+        let tagHtml = "";
+        if (isChecked) {
+          btn.classList.add("locked");
+          if (isCorrectKey) {
+            btn.classList.add("correct-reveal");
+            tagHtml = `<span class="option-tag benar">Kunci Benar</span>`;
+          } else if (isSelected && !isCorrectKey) {
+            btn.classList.add("wrong-reveal");
+            tagHtml = `<span class="option-tag salah">Pilihanmu</span>`;
+          }
+        }
+
+        btn.innerHTML = `
+          <span class="option-key">${key}</span>
+          <span class="option-content">${text}</span>
+          ${tagHtml}
+        `;
+
+        if (!isChecked) {
+          btn.addEventListener("click", () => handleSelectOption(q, key));
+        }
+
+        optionsList.appendChild(btn);
+      });
+
+      // Feedback & Explanation Box
+      const feedbackBox = document.getElementById("quizFeedbackBox");
+      if (isChecked) {
+        const correct = isQuestionCorrect(q);
+        feedbackBox.classList.remove("hidden", "is-correct", "is-wrong");
+        feedbackBox.classList.add(correct ? "is-correct" : "is-wrong");
+
+        document.getElementById("feedbackStatusText").textContent = correct
+          ? "✓ Jawaban Kamu Benar!"
+          : "✕ Jawaban Kamu Belum Tepat";
+        document.getElementById("feedbackKeyText").textContent = `Kunci Jawaban: ${q.answer.join(" dan ")}`;
+        document.getElementById("feedbackExplanationText").textContent = q.explanation;
+      } else {
+        feedbackBox.classList.add("hidden");
+      }
+
+      // Navigation buttons
+      document.getElementById("btnPrev").disabled = idx === 0;
+      document.getElementById("btnNext").disabled = idx === total - 1;
+
+      const btnCheck = document.getElementById("btnCheckAnswer");
+      btnCheck.textContent = isChecked ? "Sudah Diperiksa" : "Periksa Jawaban";
+      btnCheck.disabled = isChecked;
+
+      renderNavigator();
+    }
+
+    function handleSelectOption(q, key) {
+      if (appState.checkedMap[q.id]) return;
+
+      let current = appState.userAnswers[q.id] ? [...appState.userAnswers[q.id]] : [];
+
+      if (q.multi) {
+        if (current.includes(key)) {
+          current = current.filter(k => k !== key);
+        } else {
+          if (current.length >= 2) {
+            showToast("Maksimal 2 pilihan. Hapus salah satu pilihan dulu untuk mengganti.");
+            return;
+          }
+          current.push(key);
+        }
+      } else {
+        current = [key];
+      }
+
+      if (current.length > 0) {
+        appState.userAnswers[q.id] = current;
+      } else {
+        delete appState.userAnswers[q.id];
+      }
+
+      saveState();
+      renderQuiz();
+    }
+
+    function handleCheckAnswer() {
+      const qId = appState.activeQuestionIds[appState.currentIndex];
+      const q = QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      const chosen = appState.userAnswers[q.id] || [];
+      if (chosen.length === 0) {
+        showToast("Pilih jawaban terlebih dahulu sebelum memeriksa.");
+        return;
+      }
+      if (q.multi && chosen.length < 2) {
+        showToast("Soal ini meminta 2 jawaban benar. Pilih 1 opsi lagi.");
+        return;
+      }
+
+      appState.checkedMap[q.id] = true;
+      saveState();
+      renderQuiz();
+    }
+
+    function toggleFlag() {
+      const qId = appState.activeQuestionIds[appState.currentIndex];
+      if (appState.flaggedMap[qId]) {
+        delete appState.flaggedMap[qId];
+      } else {
+        appState.flaggedMap[qId] = true;
+      }
+      saveState();
+      renderQuiz();
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById("navNumbersGrid");
+      grid.innerHTML = "";
+
+      appState.activeQuestionIds.forEach((qId, idx) => {
+        const q = QUESTIONS.find(item => item.id === qId);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-num-btn";
+        btn.textContent = idx + 1;
+
+        if (idx === appState.currentIndex) btn.classList.add("current");
+        if (appState.flaggedMap[qId]) btn.classList.add("flagged");
+
+        if (appState.checkedMap[qId]) {
+          if (isQuestionCorrect(q)) {
+            btn.classList.add("checked-correct");
+          } else {
+            btn.classList.add("checked-wrong");
+          }
+        } else if (isQuestionAnswered(q)) {
+          btn.classList.add("answered");
+        }
+
+        btn.addEventListener("click", () => {
+          appState.currentIndex = idx;
+          saveState();
+          renderQuiz();
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    // Finish & Results
+    function finishQuiz() {
+      const activeList = appState.activeQuestionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      const total = activeList.length;
+      let correctCount = 0;
+      let wrong
