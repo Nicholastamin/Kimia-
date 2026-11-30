@@ -51,7 +51,6 @@
       overflow-x: hidden;
     }
 
-    /* Subtle Ambient Glow */
     body::before {
       content: "";
       position: fixed;
@@ -76,7 +75,6 @@
       display: none !important;
     }
 
-    /* Glass Card */
     .glass-card {
       background: var(--card-bg);
       backdrop-filter: blur(14px);
@@ -87,7 +85,6 @@
       transition: var(--transition);
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -189,7 +186,6 @@
       background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
     }
 
-    /* Top Bar */
     .topbar {
       display: flex;
       align-items: center;
@@ -217,7 +213,6 @@
       box-shadow: 0 0 12px var(--accent);
     }
 
-    /* Dashboard View */
     .dashboard-hero {
       padding: 32px;
       margin-bottom: 22px;
@@ -288,7 +283,6 @@
       color: #fbbf24;
     }
 
-    /* Progress Bar */
     .progress-wrapper {
       margin-bottom: 8px;
     }
@@ -319,7 +313,6 @@
       transition: width 0.35s ease;
     }
 
-    /* Mode Selector */
     .section-title {
       font-size: 1.05rem;
       font-weight: 700;
@@ -401,7 +394,6 @@
       gap: 12px;
     }
 
-    /* Quiz Layout */
     .quiz-layout {
       display: grid;
       grid-template-columns: 1fr 290px;
@@ -494,7 +486,6 @@
       white-space: pre-line;
     }
 
-    /* Option Cards */
     .options-list {
       display: flex;
       flex-direction: column;
@@ -608,7 +599,6 @@
       color: #fda4af;
     }
 
-    /* Explanation Box */
     .feedback-box {
       border-radius: var(--radius-md);
       padding: 18px 20px;
@@ -665,7 +655,6 @@
       white-space: pre-line;
     }
 
-    /* Controls Bar */
     .quiz-controls {
       display: flex;
       align-items: center;
@@ -684,7 +673,6 @@
       flex-wrap: wrap;
     }
 
-    /* Sidebar Navigator */
     .nav-panel {
       padding: 20px;
       position: sticky;
@@ -799,7 +787,6 @@
       margin-bottom: 14px;
     }
 
-    /* Results Page */
     .results-card {
       padding: 32px;
       margin-bottom: 22px;
@@ -898,7 +885,6 @@
       border-color: rgba(148, 163, 184, 0.3);
     }
 
-    /* Review Mode */
     .review-list {
       display: flex;
       flex-direction: column;
@@ -946,7 +932,6 @@
       color: #fecdd3;
     }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -1030,7 +1015,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- Top Header -->
     <header class="topbar">
       <div class="brand-badge">
         <span class="brand-dot"></span>
@@ -1125,7 +1109,6 @@
       </button>
 
       <div class="quiz-layout">
-        <!-- Main Question Card -->
         <div class="glass-card quiz-main-card" id="questionCardContainer">
           <div class="quiz-meta-bar">
             <span class="question-counter" id="quizCounter">Soal 1 dari 40</span>
@@ -1140,7 +1123,6 @@
 
           <div class="options-list" id="quizOptionsList"></div>
 
-          <!-- Feedback & Explanation (hidden until checked) -->
           <div id="quizFeedbackBox" class="feedback-box hidden">
             <div class="feedback-header">
               <span class="feedback-status" id="feedbackStatusText"></span>
@@ -1149,7 +1131,6 @@
             <div class="feedback-explanation" id="feedbackExplanationText"></div>
           </div>
 
-          <!-- Controls -->
           <div class="quiz-controls">
             <div class="controls-left">
               <button id="btnPrev" class="btn btn-secondary" type="button">← Sebelumnya</button>
@@ -1162,7 +1143,6 @@
           </div>
         </div>
 
-        <!-- Number Navigator Panel -->
         <aside class="glass-card nav-panel" id="navPanel">
           <div class="nav-panel-header">
             <span class="nav-panel-title">Navigasi Nomor Soal</span>
@@ -1922,19 +1902,18 @@
       }
     ];
 
-    const STORAGE_KEY = "kimia_xii_redoks_elektrokimia_v1";
+    const STORAGE_KEY = "kimia_xii_redoks_elektrokimia_v2";
 
     let appState = {
       selectedMode: "all",
       activeQuestionIds: QUESTIONS.map(q => q.id),
       currentIndex: 0,
-      userAnswers: {},   // { [id]: ["A"] }
-      checkedMap: {},    // { [id]: true }
-      flaggedMap: {},    // { [id]: true }
+      userAnswers: {},
+      checkedMap: {},
+      flaggedMap: {},
       hasActiveSession: false
     };
 
-    // Load saved progress from LocalStorage
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1971,7 +1950,6 @@
       }, 2400);
     }
 
-    // Helper: Check if answer is correct
     function isQuestionCorrect(q) {
       const chosen = appState.userAnswers[q.id] || [];
       if (chosen.length !== q.answer.length) return false;
@@ -1988,7 +1966,6 @@
       return chosen.length === 1;
     }
 
-    // View Switching
     function switchView(viewName) {
       document.getElementById("viewDashboard").classList.add("hidden");
       document.getElementById("viewQuiz").classList.add("hidden");
@@ -2007,7 +1984,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Update Dashboard UI
     function updateDashboard() {
       const total = QUESTIONS.length;
       let answeredCount = 0;
@@ -2028,12 +2004,10 @@
       document.getElementById("countModeVolta").textContent = `${QUESTIONS.filter(q => q.section === "volta").length} Soal`;
       document.getElementById("countModeElektrolisis").textContent = `${QUESTIONS.filter(q => q.section === "elektrolisis").length} Soal`;
 
-      // Highlight selected mode card
       document.querySelectorAll(".mode-card").forEach(card => {
         card.classList.toggle("selected", card.dataset.mode === appState.selectedMode);
       });
 
-      // Continue button visibility
       const btnContinue = document.getElementById("btnContinuePractice");
       const hasAnyProgress = appState.hasActiveSession || answeredCount > 0 || Object.keys(appState.flaggedMap).length > 0;
       if (hasAnyProgress) {
@@ -2061,18 +2035,23 @@
       return map[mode] || "Semua Soal";
     }
 
-    // Start Practice
-    function startPractice(mode, resetModeAnswers = false) {
-      const list = getQuestionsByMode(mode);
-      if (resetModeAnswers) {
+    function startPractice(mode, resetScope = "none") {
+      if (resetScope === "all") {
+        appState.userAnswers = {};
+        appState.checkedMap = {};
+        appState.flaggedMap = {};
+      } else if (resetScope === "mode") {
+        const list = getQuestionsByMode(mode);
         list.forEach(q => {
           delete appState.userAnswers[q.id];
           delete appState.checkedMap[q.id];
           delete appState.flaggedMap[q.id];
         });
       }
+
+      const targetList = getQuestionsByMode(mode);
       appState.selectedMode = mode;
-      appState.activeQuestionIds = list.map(q => q.id);
+      appState.activeQuestionIds = targetList.map(q => q.id);
       appState.currentIndex = 0;
       appState.hasActiveSession = true;
       saveState();
@@ -2087,11 +2066,12 @@
       if (appState.currentIndex >= appState.activeQuestionIds.length) {
         appState.currentIndex = 0;
       }
+      appState.hasActiveSession = true;
+      saveState();
       renderQuiz();
       switchView("quiz");
     }
 
-    // Render Active Question & Navigator
     function renderQuiz() {
       const qId = appState.activeQuestionIds[appState.currentIndex];
       const q = QUESTIONS.find(item => item.id === qId);
@@ -2111,7 +2091,6 @@
         multiBadge.classList.add("hidden");
       }
 
-      // Status Badge
       const statusBadge = document.getElementById("quizStatusBadge");
       const isFlagged = !!appState.flaggedMap[q.id];
       const isAnswered = isQuestionAnswered(q);
@@ -2131,15 +2110,12 @@
         statusBadge.textContent = "Belum Dijawab";
       }
 
-      // Flag button state
       const btnFlag = document.getElementById("btnFlag");
       btnFlag.classList.toggle("active", isFlagged);
       btnFlag.textContent = isFlagged ? "★ Ditandai" : "☆ Tandai";
 
-      // Question Text
       document.getElementById("quizQuestionText").textContent = q.question;
 
-      // Options
       const optionsList = document.getElementById("quizOptionsList");
       optionsList.innerHTML = "";
       const isChecked = !!appState.checkedMap[q.id];
@@ -2179,7 +2155,6 @@
         optionsList.appendChild(btn);
       });
 
-      // Feedback & Explanation Box
       const feedbackBox = document.getElementById("quizFeedbackBox");
       if (isChecked) {
         const correct = isQuestionCorrect(q);
@@ -2195,7 +2170,6 @@
         feedbackBox.classList.add("hidden");
       }
 
-      // Navigation buttons
       document.getElementById("btnPrev").disabled = idx === 0;
       document.getElementById("btnNext").disabled = idx === total - 1;
 
@@ -2300,9 +2274,285 @@
       });
     }
 
-    // Finish & Results
     function finishQuiz() {
       const activeList = appState.activeQuestionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
       const total = activeList.length;
       let correctCount = 0;
-      let wrong
+      let wrongItems = [];
+      let unansweredItems = [];
+
+      activeList.forEach((q, idx) => {
+        const answered = isQuestionAnswered(q);
+        if (!answered) {
+          unansweredItems.push({ q, displayNum: idx + 1 });
+        } else if (isQuestionCorrect(q)) {
+          correctCount++;
+        } else {
+          wrongItems.push({ q, displayNum: idx + 1 });
+        }
+      });
+
+      const wrongCount = wrongItems.length;
+      const unansweredCount = unansweredItems.length;
+      const score = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      appState.hasActiveSession = false;
+      saveState();
+
+      document.getElementById("resultModeSubtitle").textContent = `Mode: ${getModeDisplayName(appState.selectedMode)}`;
+      document.getElementById("resScoreValue").textContent = score;
+      document.getElementById("resPercentText").textContent = `${score}% Benar`;
+      document.getElementById("resProgressLabel").textContent = `${score}% (${correctCount} dari ${total} soal)`;
+      document.getElementById("resProgressBar").style.width = `${score}%`;
+
+      document.getElementById("resTotal").textContent = total;
+      document.getElementById("resCorrect").textContent = correctCount;
+      document.getElementById("resWrong").textContent = wrongCount;
+      document.getElementById("resUnanswered").textContent = unansweredCount;
+
+      const wrongListEl = document.getElementById("resWrongList");
+      wrongListEl.innerHTML = "";
+      if (wrongItems.length === 0) {
+        wrongListEl.innerHTML = `<span style="color:var(--text-secondary); font-size:0.86rem;">Tidak ada jawaban salah.</span>`;
+      } else {
+        wrongItems.forEach(item => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "num-chip wrong";
+          chip.textContent = `No. ${item.displayNum}`;
+          chip.title = "Klik untuk meninjau soal ini";
+          chip.addEventListener("click", () => {
+            appState.currentIndex = item.displayNum - 1;
+            appState.checkedMap[item.q.id] = true;
+            appState.hasActiveSession = true;
+            saveState();
+            renderQuiz();
+            switchView("quiz");
+          });
+          wrongListEl.appendChild(chip);
+        });
+      }
+
+      const unansListEl = document.getElementById("resUnansweredList");
+      unansListEl.innerHTML = "";
+      if (unansweredItems.length === 0) {
+        unansListEl.innerHTML = `<span style="color:var(--text-secondary); font-size:0.86rem;">Semua soal telah dikerjakan.</span>`;
+      } else {
+        unansweredItems.forEach(item => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "num-chip unanswered";
+          chip.textContent = `No. ${item.displayNum}`;
+          chip.title = "Klik untuk mengerjakan soal ini";
+          chip.addEventListener("click", () => {
+            appState.currentIndex = item.displayNum - 1;
+            appState.hasActiveSession = true;
+            saveState();
+            renderQuiz();
+            switchView("quiz");
+          });
+          unansListEl.appendChild(chip);
+        });
+      }
+
+      const btnRetryWrong = document.getElementById("btnRetryWrong");
+      btnRetryWrong.disabled = wrongItems.length === 0;
+      btnRetryWrong.dataset.wrongIds = JSON.stringify(wrongItems.map(i => i.q.id));
+
+      switchView("results");
+    }
+
+    function startWrongQuestionsPractice() {
+      const raw = document.getElementById("btnRetryWrong").dataset.wrongIds;
+      const wrongIds = raw ? JSON.parse(raw) : [];
+      if (wrongIds.length === 0) {
+        showToast("Tidak ada soal salah untuk diulang.");
+        return;
+      }
+
+      wrongIds.forEach(id => {
+        delete appState.userAnswers[id];
+        delete appState.checkedMap[id];
+        delete appState.flaggedMap[id];
+      });
+
+      appState.selectedMode = "wrong";
+      appState.activeQuestionIds = wrongIds;
+      appState.currentIndex = 0;
+      appState.hasActiveSession = true;
+      saveState();
+      renderQuiz();
+      switchView("quiz");
+    }
+
+    function renderReview(filter = "all") {
+      const container = document.getElementById("reviewContainer");
+      container.innerHTML = "";
+
+      const list = filter === "all" ? QUESTIONS : QUESTIONS.filter(q => q.section === filter);
+
+      list.forEach((q, idx) => {
+        const chosen = appState.userAnswers[q.id] || [];
+        const hasChosen = chosen.length > 0;
+        const correct = isQuestionCorrect(q);
+
+        let statusTag = `<span class="pill-badge pill-status-unanswered">Belum Dijawab</span>`;
+        if (hasChosen) {
+          statusTag = correct
+            ? `<span class="pill-badge" style="background:var(--success-bg); color:#34d399; border:1px solid var(--success-border);">✓ Benar</span>`
+            : `<span class="pill-badge" style="background:var(--danger-bg); color:#fb7185; border:1px solid var(--danger-border);">✕ Salah</span>`;
+        }
+
+        const optionsHtml = Object.entries(q.options)
+          .map(([k, text]) => {
+            const isKey = q.answer.includes(k);
+            const isUser = chosen.includes(k);
+            let cls = "rev-opt";
+            let label = "";
+            if (isKey) {
+              cls += " is-key";
+              label = " ✓ (Kunci)";
+            } else if (isUser) {
+              cls += " is-user-wrong";
+              label = " ✕ (Pilihanmu)";
+            }
+            return `<div class="${cls}"><strong>${k}.</strong> ${text}${label}</div>`;
+          })
+          .join("");
+
+        const card = document.createElement("article");
+        card.className = "glass-card review-item";
+        card.innerHTML = `
+          <div class="review-item-header">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="question-counter">Urutan #${idx + 1}</span>
+              <span class="pill-badge pill-topic">${q.topic}</span>
+              ${q.multi ? `<span class="pill-badge pill-multi">Pilih 2 jawaban benar</span>` : ""}
+            </div>
+            ${statusTag}
+          </div>
+          <div class="question-text" style="margin-bottom:12px;">${q.question}</div>
+          <div class="review-options">${optionsHtml}</div>
+          <div style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:10px;">
+            <strong>Jawaban Dipilih:</strong> ${hasChosen ? chosen.join(", ") : "Tidak ada"} &nbsp;|&nbsp;
+            <strong style="color:#6ee7b7;">Kunci Jawaban:</strong> ${q.answer.join(", ")}
+          </div>
+          <div class="feedback-box is-correct" style="margin-bottom:0; background:rgba(14,165,233,0.09); border-color:rgba(56,189,248,0.28);">
+            <div style="font-weight:700; color:var(--accent); margin-bottom:6px; font-size:0.9rem;">Pembahasan:</div>
+            <div class="feedback-explanation">${q.explanation}</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".mode-card").forEach(card => {
+      card.addEventListener("click", () => {
+        appState.selectedMode = card.dataset.mode;
+        saveState();
+        updateDashboard();
+      });
+    });
+
+    document.getElementById("btnStartPractice").addEventListener("click", () => {
+      const mode = appState.selectedMode === "wrong" ? "all" : appState.selectedMode;
+      startPractice(mode, "none");
+    });
+
+    document.getElementById("btnContinuePractice").addEventListener("click", () => {
+      continuePractice();
+    });
+
+    document.getElementById("btnResetProgress").addEventListener("click", () => {
+      const confirmed = confirm("Apakah Anda yakin ingin menghapus semua progres latihan dan jawaban yang tersimpan?");
+      if (!confirmed) return;
+      localStorage.removeItem(STORAGE_KEY);
+      appState = {
+        selectedMode: "all",
+        activeQuestionIds: QUESTIONS.map(q => q.id),
+        currentIndex: 0,
+        userAnswers: {},
+        checkedMap: {},
+        flaggedMap: {},
+        hasActiveSession: false
+      };
+      updateDashboard();
+      showToast("Progres latihan berhasil direset.");
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      if (appState.currentIndex > 0) {
+        appState.currentIndex--;
+        saveState();
+        renderQuiz();
+      }
+    });
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      if (appState.currentIndex < appState.activeQuestionIds.length - 1) {
+        appState.currentIndex++;
+        saveState();
+        renderQuiz();
+      }
+    });
+
+    document.getElementById("btnFlag").addEventListener("click", toggleFlag);
+    document.getElementById("btnCheckAnswer").addEventListener("click", handleCheckAnswer);
+    document.getElementById("btnFinishQuiz").addEventListener("click", finishQuiz);
+
+    document.getElementById("btnToggleNavMobile").addEventListener("click", () => {
+      document.getElementById("navPanel").classList.toggle("collapsed-mobile");
+    });
+
+    document.getElementById("btnRetryAll").addEventListener("click", () => {
+      startPractice("all", "all");
+    });
+
+    document.getElementById("btnRetryWrong").addEventListener("click", startWrongQuestionsPractice);
+
+    document.getElementById("btnResultHome").addEventListener("click", () => switchView("dashboard"));
+    document.getElementById("btnTopHome").addEventListener("click", () => switchView("dashboard"));
+
+    document.getElementById("btnTopReview").addEventListener("click", () => {
+      const filterSelect = document.getElementById("reviewFilterSelect");
+      filterSelect.value = "all";
+      renderReview("all");
+      switchView("review");
+    });
+
+    document.getElementById("btnResultReview").addEventListener("click", () => {
+      const filterSelect = document.getElementById("reviewFilterSelect");
+      const validFilter = ["all", "redoks", "volta", "elektrolisis"].includes(appState.selectedMode)
+        ? appState.selectedMode
+        : "all";
+      filterSelect.value = validFilter;
+      renderReview(validFilter);
+      switchView("review");
+    });
+
+    document.getElementById("reviewFilterSelect").addEventListener("change", (e) => {
+      renderReview(e.target.value);
+    });
+
+    document.getElementById("btnCloseReview").addEventListener("click", () => {
+      switchView("dashboard");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("viewQuiz").classList.contains("hidden")) return;
+      if (e.key === "ArrowLeft" && appState.currentIndex > 0) {
+        appState.currentIndex--;
+        saveState();
+        renderQuiz();
+      } else if (e.key === "ArrowRight" && appState.currentIndex < appState.activeQuestionIds.length - 1) {
+        appState.currentIndex++;
+        saveState();
+        renderQuiz();
+      }
+    });
+
+    loadState();
+    updateDashboard();
+  </script>
+</body>
+</html>
